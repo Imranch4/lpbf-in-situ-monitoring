@@ -128,8 +128,13 @@ Pour C2, une corrélation calculée sur 16 pièces doit atteindre environ 0,50 p
 
 ## Modifier ces règles
 
-Une règle peut changer à cause des **positions ou du nombre d'images**, par exemple si la géométrie réelle diffère des notices. Elle ne change jamais à cause des **valeurs du bain ou des pores**. Tout changement est noté ici.
+Une règle peut changer à cause des **positions, du nombre d'images ou des réglages de la machine**, par exemple si la géométrie réelle diffère des notices. Elle ne change jamais à cause des **valeurs du bain ou des pores**. Tout changement est noté ici.
 
 | Date | Règle modifiée | Raison |
 |---|---|---|
-| | Aucune modification | |
+| 29/12/2026 | A2 et A3 utilisent la puissance **mesurée** par la machine. Le calcul avec la puissance commandée devient un contrôle | Le laser suit la commande avec environ 70 µs de retard ([mesure](05_mesurer_le_bain.md)) |
+| 29/12/2026 | Contrôle ajouté : les calculs sont refaits sans les 4 premières images de chaque ligne | Le laser met 160 µs à atteindre 95 % de sa puissance |
+| 29/12/2026 | La puissance mesurée par la machine devient une raison acceptée de modifier une règle | Le texte d'origine ne citait que les positions et le nombre d'images |
+| 29/12/2026 | Longueur et largeur sont mesurées sur la plus grande tache de l'image | Une goutte éjectée à côté du bain faussait l'ellipse. Ces deux mesures ne sont pas testées |
+
+Les trois premières modifications viennent de la puissance de la machine, pas du bain. Aucun test n'avait encore été calculé.

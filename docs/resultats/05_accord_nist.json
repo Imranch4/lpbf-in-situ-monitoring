@@ -1,0 +1,97 @@
+{
+  "images_mesurees": 82390,
+  "images_gardees": 66495,
+  "images_gardees_par_plot": [
+    1209
+  ],
+  "images_gardees_sans_bain": 0,
+  "premieres_images": 2145,
+  "premieres_images_noires": 2145,
+  "images_plusieurs_taches_pct": 3.7,
+  "pixels_satures_pct": 35.4,
+  "accord_surface_atteint": true,
+  "accord": {
+    "surface": {
+      "ecart_median_pct_pire_plot": 0.79,
+      "correlation_pire_plot": 0.9963,
+      "correlation_mediane": 0.9985
+    },
+    "longueur": {
+      "ecart_median_pct_pire_plot": 0.79,
+      "correlation_pire_plot": 0.9537,
+      "correlation_mediane": 0.9983
+    },
+    "largeur": {
+      "ecart_median_pct_pire_plot": 0.73,
+      "correlation_pire_plot": 0.9381,
+      "correlation_mediane": 0.9903
+    },
+    "intensite": {
+      "ecart_median_pct_pire_plot": 0.17,
+      "correlation_pire_plot": 0.9983,
+      "correlation_mediane": 0.9995
+    }
+  },
+  "surface_mediane_px_selon_rang": [
+    167.0,
+    262.0,
+    319.0,
+    290.0,
+    310.0,
+    341.0,
+    363.0,
+    366.0,
+    352.0,
+    335.0,
+    317.0,
+    293.0,
+    278.0,
+    267.0,
+    258.0,
+    253.5,
+    252.0,
+    252.0,
+    254.0,
+    255.0,
+    254.0,
+    255.0,
+    258.0,
+    259.0,
+    261.0,
+    262.0,
+    263.0,
+    261.0,
+    263.0,
+    265.0,
+    267.0,
+    269.0,
+    270.0,
+    270.0,
+    272.0,
+    271.0,
+    271.0,
+    273.0,
+    273.0,
+    276.0
+  ],
+  "puissance_mesuree_mediane_w_selon_rang": [
+    83.6,
+    134.4,
+    181.8,
+    192.5,
+    190.4,
+    185.2,
+    178.6,
+    175.3
+  ],
+  "puissance_commandee_mediane_w_selon_rang": [
+    195.0,
+    195.0,
+    195.0,
+    194.7,
+    182.4,
+    174.9,
+    173.6,
+    168.7
+  ]
+}

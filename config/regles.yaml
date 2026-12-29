@@ -10,12 +10,14 @@ bain:                         # mesure du bain de fusion sur une image
   seuil_gris: 80              # même seuil que le NIST
   seuils_de_controle: [60, 100]
   pixel_um: 8
-  images_ignorees_au_debut: 1 # le laser met environ 50 µs à atteindre sa puissance
+  images_ignorees_au_debut: 1 # image noire : le bain n'est pas formé
+  images_ignorees_controle: 4 # le laser met 160 µs à atteindre 95 % de sa puissance
   accord_nist:                # nos surfaces contre celles du NIST, plot par plot
     ecart_median_max_pct: 5
     correlation_min: 0.95
 
 partie_a:
+  puissance: mesuree          # elle suit la commande avec un retard ; contrôle avec la commandée
   seuil_regularite_pct: 10    # baisse minimale de la dispersion jugée utile
   seuil_effet_10w_pct: 2      # surface gagnée pour 10 W, soit environ 10 % sur toute la plage
   seuil_gain_prediction_pct: 5
