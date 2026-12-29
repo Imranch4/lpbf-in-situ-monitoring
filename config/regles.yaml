@@ -1,0 +1,51 @@
+# Règles d'analyse, fixées le 29 décembre 2026, avant tout calcul sur les images.
+# Expliquées dans docs/04_cahier_des_charges.md. Toute modification doit y être notée.
+
+graine: 42                    # pour que les tirages au sort soient reproductibles
+alpha: 0.05                   # risque de fausse alerte accepté, après correction de Holm
+tirages_bootstrap: 10000      # tirages au sort de plots ou de pièces entières
+confiance: 0.95
+
+bain:                         # mesure du bain de fusion sur une image
+  seuil_gris: 80              # même seuil que le NIST
+  seuils_de_controle: [60, 100]
+  pixel_um: 8
+  images_ignorees_au_debut: 1 # le laser met environ 50 µs à atteindre sa puissance
+  accord_nist:                # nos surfaces contre celles du NIST, plot par plot
+    ecart_median_max_pct: 5
+    correlation_min: 0.95
+
+partie_a:
+  seuil_regularite_pct: 10    # baisse minimale de la dispersion jugée utile
+  seuil_effet_10w_pct: 2      # surface gagnée pour 10 W, soit environ 10 % sur toute la plage
+  seuil_gain_prediction_pct: 5
+  parties_validation: 5
+
+partie_b:
+  couches: [201, 225]
+  sens_principal: impair      # lignes perpendiculaires aux bords comparés
+  couches_metal_max_surplomb: 3
+  controles_couches_metal: [5, 10]
+  couches_metal_min_temoin: 50
+  images_min_par_zone: 30     # par pièce ; sinon on élargit la zone à 5 puis 10 couches
+  images_perdues_max_par_couche: 20
+  seuil_surface_pct: 5
+  seuil_intensite_pct: 5
+  seuil_dispersion_pct: 10
+  carte_de_controle_k: 3
+  filtre:                     # pour les courbes et les cartes, pas pour les tests
+    mediane_images: 5
+    butterworth_ordre: 2
+    butterworth_coupure_hz: 1000
+    images_min_par_segment: 15
+
+tomographie:
+  voxel_um: 11.953
+  voxels_min_pore: 8
+  voxels_min_forme: 512
+  voxels_ignores_pres_surface: 5
+  profondeur_zone_um: 500
+  artefact_pieces_min: 4      # même endroit dans 4 pièces ou plus : écarté
+  pieces_min: 12              # il faut au moins 12 pièces sur 16...
+  pores_min_par_piece: 5      # ...avec au moins 5 pores chacune, sinon on s'arrête
+  seuil_effet: 0.5            # corrélation de rang, entre -1 et 1

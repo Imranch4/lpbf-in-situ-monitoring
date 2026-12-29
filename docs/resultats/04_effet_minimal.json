@@ -1,0 +1,8 @@
+{
+  "chance_voulue": 0.8,
+  "experiences_par_effet": 4000,
+  "partie_a_5_contre_50_alpha_sur_2": 1.7,
+  "partie_b_16_pieces_alpha": 0.8,
+  "partie_b_16_pieces_alpha_sur_6": 1.1,
+  "tomographie_correlation_16_pieces": 0.5
+}
