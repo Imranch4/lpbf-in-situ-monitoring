@@ -1,0 +1,58 @@
+{
+  "plots": 55,
+  "plots_reference": [
+    1,
+    12,
+    23,
+    34,
+    45
+  ],
+  "colonnes_x_des_references_mm": [
+    -25.0
+  ],
+  "puissance_reference_w": 195.0,
+  "plots_adaptes": 50,
+  "puissance_adaptee_w": [
+    146.25,
+    195.0
+  ],
+  "puissance_moyenne_adaptes_w": [
+    166.9,
+    170.93
+  ],
+  "vitesse_contour_mm_s": [
+    800.0
+  ],
+  "vitesse_remplissage_mm_s": [
+    999.7
+  ],
+  "ecart_max_entre_trajets_mm": 0.0014,
+  "arret_min_entre_passages_ms": 3.98,
+  "images_par_plot": [
+    1498
+  ],
+  "images_total": 82390,
+  "images_par_seconde": 20000,
+  "ecart_entre_lignes_w_par_t_annonce": {
+    "1": [
+      10.65,
+      48.75
+    ],
+    "2": [
+      0.37,
+      3.42
+    ],
+    "4": [
+      0.42,
+      3.45
+    ],
+    "6": [
+      8.03,
+      34.1
+    ],
+    "8": [
+      9.63,
+      48.16
+    ]
+  }
+}

@@ -8,18 +8,18 @@ En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche d
 
 Le projet pose deux questions, sur deux expériences du NIST analysées séparément :
 
-- **A.** Comment la puissance et la vitesse du laser changent-elles le bain de fusion ? (55 plots tracés sur une plaque nue)
+- **A.** Adapter la puissance du laser à la chaleur accumulée rend-il le bain de fusion plus régulier ? (55 plots tracés sur une plaque nue)
 - **B.** Le bain de fusion se comporte-t-il autrement dans les surplombs, et cela se voit-il dans la tomographie X ? (16 pièces)
 
 ## Avancement
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
 - [x] 1. Comprendre le procédé ([détails](docs/01_comprendre_le_procede.md))
-- [ ] 2. Vérifier les données
+- [x] 2. Vérifier les données ([détails](docs/02_verifier_les_donnees.md))
 - [ ] 3. Étude bibliographique
 - [ ] 4. Cahier des charges
 - [ ] 5. Partie A : mesurer le bain de fusion
-- [ ] 6. Partie A : réglages laser et bain de fusion
+- [ ] 6. Partie A : puissance adaptée et bain de fusion
 - [ ] 7. Partie B : aligner et filtrer les signaux
 - [ ] 8. Partie B : surplomb contre zone massive
 - [ ] 9. Partie B : tomographie X
