@@ -21,6 +21,12 @@ Aucune donnée n'est publiée dans ce dépôt. Les trois jeux viennent du Nation
 | Tomographie : 16 volumes d'images | 4,62 Go |
 | **Total au plus** | **14,2 Go** |
 
+Pour la partie A, un programme télécharge les vidéos et les archives utiles, puis contrôle l'empreinte de chaque fichier :
+
+```powershell
+.venv\Scripts\python src\telecharger_partie_a.py --oui
+```
+
 Les tailles viennent du catalogue du NIST, consulté le 29 décembre 2026 (1 Go = 1 milliard d'octets). La taille des archives une fois décompressées n'y figure pas.
 
 ## Conditions d'usage

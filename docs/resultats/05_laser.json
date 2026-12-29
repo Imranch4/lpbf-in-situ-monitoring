@@ -1,0 +1,16 @@
+{
+  "plots_utilises_retard": 39,
+  "retard_us": {
+    "median": 70.0,
+    "min": 50.0,
+    "max": 100.0
+  },
+  "correlation_mediane_avec_retard": 0.9993,
+  "correlation_mediane_sans_retard": 0.9741,
+  "lignes_mesurees_montee": 175,
+  "montee_a_95_pct_us": {
+    "median": 160.0,
+    "min": 160.0,
+    "max": 160.0
+  }
+}
