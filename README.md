@@ -1,0 +1,40 @@
+# Du laser à la pièce : analyse statistique des signaux in situ en LPBF
+
+[![Tests](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml/badge.svg)](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml)
+
+**Quels signaux un ingénieur procédé doit-il surveiller pendant la fabrication ?**
+
+En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche de poudre métallique, puis la suivante, jusqu'à former la pièce. Le métal liquide sous le laser s'appelle le bain de fusion. Une caméra rapide le filme : ce sont des signaux in situ, c'est-à-dire mesurés pendant la fabrication.
+
+Le projet pose deux questions, sur deux expériences du NIST analysées séparément :
+
+- **A.** Comment la puissance et la vitesse du laser changent-elles le bain de fusion ? (55 plots tracés sur une plaque nue)
+- **B.** Le bain de fusion se comporte-t-il autrement dans les surplombs, et cela se voit-il dans la tomographie X ? (16 pièces)
+
+## Avancement
+
+- [x] 0. Préparation ([détails](docs/00_preparation.md))
+- [ ] 1. Comprendre le procédé
+- [ ] 2. Vérifier les données
+- [ ] 3. Étude bibliographique
+- [ ] 4. Cahier des charges
+- [ ] 5. Partie A : mesurer le bain de fusion
+- [ ] 6. Partie A : réglages laser et bain de fusion
+- [ ] 7. Partie B : aligner et filtrer les signaux
+- [ ] 8. Partie B : surplomb contre zone massive
+- [ ] 9. Partie B : tomographie X
+- [ ] 10. Outil Python
+- [ ] 11. Rapport
+
+## Installation (Windows)
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python src\verifier_poste.py
+.venv\Scripts\python -m pytest -q
+```
+
+Les données se téléchargent à part : voir [data/README.md](data/README.md).
+
+Projet personnel, sans lien officiel avec le NIST, qui a produit les données.
