@@ -16,7 +16,7 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
 - [x] 1. Comprendre le procédé ([détails](docs/01_comprendre_le_procede.md))
 - [x] 2. Vérifier les données ([détails](docs/02_verifier_les_donnees.md))
-- [ ] 3. Étude bibliographique
+- [x] 3. Étude bibliographique ([détails](docs/03_bibliographie.md))
 - [ ] 4. Cahier des charges
 - [ ] 5. Partie A : mesurer le bain de fusion
 - [ ] 6. Partie A : puissance adaptée et bain de fusion
