@@ -14,7 +14,7 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 ## Avancement
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
-- [ ] 1. Comprendre le procédé
+- [x] 1. Comprendre le procédé ([détails](docs/01_comprendre_le_procede.md))
 - [ ] 2. Vérifier les données
 - [ ] 3. Étude bibliographique
 - [ ] 4. Cahier des charges
