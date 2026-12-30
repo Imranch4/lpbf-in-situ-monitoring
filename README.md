@@ -19,7 +19,7 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 - [x] 3. Étude bibliographique ([détails](docs/03_bibliographie.md))
 - [x] 4. Cahier des charges ([détails](docs/04_cahier_des_charges.md))
 - [x] 5. Partie A : mesurer le bain de fusion ([détails](docs/05_mesurer_le_bain.md))
-- [ ] 6. Partie A : puissance adaptée et bain de fusion
+- [x] 6. Partie A : puissance adaptée et bain de fusion ([détails](docs/06_puissance_et_regularite.md))
 - [ ] 7. Partie B : aligner et filtrer les signaux
 - [ ] 8. Partie B : surplomb contre zone massive
 - [ ] 9. Partie B : tomographie X
