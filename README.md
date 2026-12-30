@@ -20,7 +20,7 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 - [x] 4. Cahier des charges ([détails](docs/04_cahier_des_charges.md))
 - [x] 5. Partie A : mesurer le bain de fusion ([détails](docs/05_mesurer_le_bain.md))
 - [x] 6. Partie A : puissance adaptée et bain de fusion ([détails](docs/06_puissance_et_regularite.md))
-- [ ] 7. Partie B : aligner et filtrer les signaux
+- [x] 7. Partie B : aligner et filtrer les signaux ([détails](docs/07_aligner_et_filtrer.md))
 - [ ] 8. Partie B : surplomb contre zone massive
 - [ ] 9. Partie B : tomographie X
 - [ ] 10. Outil Python

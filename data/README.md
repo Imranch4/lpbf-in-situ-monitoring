@@ -18,13 +18,15 @@ Aucune donnée n'est publiée dans ce dépôt. Les trois jeux viennent du Nation
 | Partie A : 5 archives (d'après leur nom : commandes, positions, surfaces du bain, images au microscope, résultats) | 0,10 Go |
 | Partie B : images du bain, un seul lot de 25 couches | 3,07 à 5,74 Go selon le lot |
 | Partie B : fichiers XYPT du même lot (position, puissance, déclenchement de la caméra) | 0,15 à 0,17 Go |
+| Partie B : fichier DAQ, couches 201 à 250 (position et puissance mesurées) | 1,08 Go |
 | Tomographie : 16 volumes d'images | 4,62 Go |
-| **Total au plus** | **14,2 Go** |
+| **Total au plus** | **15,3 Go** |
 
-Pour la partie A, un programme télécharge les vidéos et les archives utiles, puis contrôle l'empreinte de chaque fichier :
+Un programme télécharge les fichiers utiles, puis contrôle l'empreinte de chacun (3,6 Go pour la partie A, 5,8 Go pour la partie B) :
 
 ```powershell
-.venv\Scripts\python src\telecharger_partie_a.py --oui
+.venv\Scripts\python src\telecharger.py partie_a --oui
+.venv\Scripts\python src\telecharger.py partie_b --oui
 ```
 
 Les tailles viennent du catalogue du NIST, consulté le 29 décembre 2026 (1 Go = 1 milliard d'octets). La taille des archives une fois décompressées n'y figure pas.

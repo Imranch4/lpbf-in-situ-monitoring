@@ -69,9 +69,9 @@ Les « écarts jugés utiles » sont nos choix, pas des normes. Ils séparent un
 - **Paroi témoin** : même distance au bord, même côté de la pièce, mais au moins 50 couches de métal dessous. La comparer au surplomb évite de confondre l'effet du surplomb avec celui du bord.
 - **Zone massive** : l'intérieur de la pièce, montré comme repère.
 
-**La zone est très étroite** : 80 µm à 45°, et de 88 à 560 µm en haut du cylindre selon la couche. S'il y a moins de 30 images par pièce dans une zone, elle est élargie à 5 couches, puis à 10. Ce choix se fait sur le nombre d'images, sans regarder le bain. Les résultats à 5 et 10 couches sont montrés dans tous les cas.
+**La zone est très étroite** : 80 µm à 45°, et de 86 à 342 µm en haut du cylindre selon la couche. S'il y a moins de 30 images par pièce dans une zone, elle est élargie à 5 couches, puis à 10. Ce choix se fait sur le nombre d'images, sans regarder le bain. Les résultats à 5 et 10 couches sont montrés dans tous les cas.
 
-**Couches utilisées.** Le test porte sur les 13 couches impaires, où les lignes sont perpendiculaires aux bords comparés. Les 12 couches paires servent de contrôle. Le sens des lignes sera d'abord vérifié dans les fichiers de position.
+**Couches utilisées.** Le test porte sur les 13 couches impaires, où les lignes sont perpendiculaires aux bords comparés. Les 12 couches paires servent de contrôle. Ce sens a été vérifié dans les fichiers de position.
 
 **Ce qu'on attend** : un bain plus grand au-dessus de la poudre, qui évacue mal la chaleur. Les tests acceptent quand même les deux sens.
 
@@ -136,5 +136,7 @@ Une règle peut changer à cause des **positions, du nombre d'images ou des rég
 | 29/12/2026 | Contrôle ajouté : les calculs sont refaits sans les 4 premières images de chaque ligne | Le laser met 160 µs à atteindre 95 % de sa puissance |
 | 29/12/2026 | La puissance mesurée par la machine devient une raison acceptée de modifier une règle | Le texte d'origine ne citait que les positions et le nombre d'images |
 | 29/12/2026 | Longueur et largeur sont mesurées sur la plus grande tache de l'image | Une goutte éjectée à côté du bain faussait l'ellipse. Ces deux mesures ne sont pas testées |
+| 30/12/2026 | Largeur de la zone du cylindre : 86 à 342 µm, au lieu de 88 à 560 µm | La machine coupe la pièce au bas de chaque couche. Nous avions pris le haut ([contrôle](07_aligner_et_filtrer.md)) |
+| 30/12/2026 | La position d'une image tient compte du retard de la caméra (1,23 ms) et des miroirs (1,28 ms) | Retards lus dans la notice et mesurés dans les fichiers de la machine |
 
-Les trois premières modifications viennent de la puissance de la machine, pas du bain. Aucun test n'avait encore été calculé.
+Aucune de ces modifications ne vient d'un résultat de test. Les quatre premières ont été écrites avant les tests de la partie A, les deux dernières avant toute comparaison entre zones de la partie B.

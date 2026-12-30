@@ -8,7 +8,7 @@ from skimage.measure import label, regionprops
 
 from bain import lire_video, mesurer
 from mesurer_bain import a_garder, situer
-from telecharger_partie_a import a_prendre
+from telecharger import JEUX, a_prendre
 from verifier_laser import montee, retard
 
 
@@ -115,7 +115,7 @@ def test_situer_refuse_des_declenchements_differents():
 def test_fichiers_a_telecharger():
     """Seuls les fichiers acceptés sont pris."""
     noms = ["RHF_Command.zip", "RHF_MP_Area.zip", "MPM_AVIs/RHF_MPM_P01.avi", "RHF Microscopic Images.zip"]
-    assert [c["filepath"] for c in a_prendre([{"filepath": n} for n in noms])] == [noms[0], noms[2]]
+    assert [c["filepath"] for c in a_prendre([{"filepath": n} for n in noms], JEUX["partie_a"][1])] == [noms[0], noms[2]]
 
 
 def test_retard_et_montee_du_laser():
