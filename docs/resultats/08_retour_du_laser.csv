@@ -1,0 +1,17 @@
+sens,zone,moment,couches,images,part_sans_voisine,retour_median_ms,retour_q10_ms,retour_q90_ms,part_debut_de_ligne
+impair,cylindre,début,12,11264,0.011,15.196,13.682,17.121,1.0
+impair,cylindre,fin,10,7680,0.012,7.119,6.121,8.119,0.0
+impair,cylindre,tout,12,18944,0.012,14.061,6.52,16.921,0.595
+impair,surplomb_45,début,12,3072,0.036,3.12,3.12,3.12,1.0
+impair,surplomb_45,fin,7,1792,0.0,13.52,12.92,14.12,0.0
+impair,surplomb_45,tout,12,4864,0.023,3.12,3.12,13.92,0.632
+impair,temoin_45,début,12,3072,0.0,3.12,3.12,3.12,1.0
+impair,temoin_45,fin,7,1792,0.062,13.52,12.92,14.12,0.0
+impair,temoin_45,tout,12,4864,0.023,3.12,3.12,13.92,0.632
+impair,temoin_cylindre,début,12,10752,0.01,3.122,3.118,3.521,1.0
+impair,temoin_cylindre,fin,10,7168,0.013,18.436,17.878,21.919,0.0
+impair,temoin_cylindre,tout,12,17920,0.012,3.324,3.119,18.6,0.6
+pair,cylindre,tout,12,22496,0.312,18.02,4.52,23.92,0.5
+pair,surplomb_45,tout,10,5920,0.495,9.32,4.32,23.52,0.6
+pair,temoin_45,tout,6,3552,0.0,6.72,3.72,9.72,1.0
+pair,temoin_cylindre,tout,12,18944,0.344,14.32,5.32,23.12,0.219
