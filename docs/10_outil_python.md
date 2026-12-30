@@ -19,7 +19,7 @@ Le dossier `--build` contient les archives du NIST, sans les décompresser. Une 
 | `--config fichier.yaml` | Change certains réglages |
 | `--processus 3` | Nombre de couches traitées en même temps. Par défaut : 2 |
 
-**Temps et place.** Les 25 couches ont demandé 28 minutes sur notre PC portable, avec les options par défaut. Une deuxième analyse, sans relire les images, prend environ 30 secondes. Chaque processus demande 0,8 Go de mémoire, et 1,8 Go de disque le temps de lire sa couche (mesuré sur la plus grosse, la 225).
+**Temps et place.** Les 25 couches ont demandé de 20 à 28 minutes sur notre PC portable, avec les options par défaut. Une deuxième analyse, sans relire les images, prend environ 30 secondes. Chaque processus demande 0,8 Go de mémoire, et 1,8 Go de disque le temps de lire sa couche (mesuré sur la plus grosse, la 225).
 
 ## Ce qu'il écrit
 
