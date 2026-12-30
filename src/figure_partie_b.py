@@ -20,7 +20,7 @@ def distance_au_bord() -> plt.Figure:
     """Écart entre le bord haut et le bord bas de la pièce, selon la distance au bord."""
     t = pd.read_csv(RESULTATS / "08_distance_au_bord.csv")
     t = t[t["indicateur"] == "surface_px"].assign(milieu=lambda t: (t["de_mm"] + t["a_mm"]) / 2)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.9), sharey=True, layout="constrained")
     for ax, moment, nom in zip(axes, ("début", "fin"), ("La ligne commence au bord", "La ligne finit au bord")):
         g = t[t["moment"] == moment]
         ax.axhline(0, color=GRIS, lw=1)

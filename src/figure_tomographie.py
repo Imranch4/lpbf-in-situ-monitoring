@@ -56,7 +56,7 @@ def vrai_ou_faux(pores: pd.DataFrame) -> plt.Figure:
     """À gauche, le plus gros candidat au cœur du métal. À droite, le plus gros vide dans l'affaissement du plafond."""
     coeur = pores[pores["sous_la_forme_um"] >= 500]
     plafond = pores[(pores["zone_plafond"] == "plafond_cylindre") & (pores["sous_la_forme_um"] < -100)]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 5), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.65), layout="constrained")
     for ax, groupe, nom in zip(axes, (coeur, plafond), ("Au cœur : défaut du scanner", "Sous le plafond : vrai vide")):
         p = groupe.loc[groupe["voxels"].idxmax()]
         centre = p[["x_mm", "y_mm", "z_mm"]].to_numpy(dtype=float)
@@ -67,7 +67,7 @@ def vrai_ou_faux(pores: pd.DataFrame) -> plt.Figure:
 
 def coupes(piece: int) -> plt.Figure:
     volume, r, gris = preparer(piece)
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5), width_ratios=[1, 1, 1.75], layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.75), width_ratios=[1, 1, 1.75], layout="constrained")
     for ax, (axe, valeur, nom) in zip(axes, ((0, 7.5, "Surplomb à 45°"), (0, 1.5, "Trou du cylindre"), (1, CENTRE_MM, "Coupe en long"))):
         coupe(ax, volume, r, gris, axe, valeur)
         titre(ax, nom)
@@ -116,7 +116,7 @@ def main() -> None:
     typique = int(pieces.loc[(plafond - plafond.median()).abs().idxmin(), "piece"])
     for nom, fig in (("09_coupes", coupes(typique)), ("09_vrai_ou_faux", vrai_ou_faux(pores)), ("09_pores_et_bavures", pores_et_bavures(pores, pieces))):
         fig.get_layout_engine().set(w_pad=0.1, h_pad=0.1)
-        fig.savefig(FIGURES / f"{nom}.png", dpi=130, facecolor="white")
+        fig.savefig(FIGURES / f"{nom}.png", dpi=165, facecolor="white")
         print("Figure enregistrée :", f"{nom}.png")
     print("pièce montrée :", typique)
 

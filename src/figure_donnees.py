@@ -91,14 +91,14 @@ def main() -> None:
     moyennes(axes[1], table)
     fig.savefig(FIGURES / "02_plots.png", dpi=130)
 
-    fig, axes = plt.subplots(1, 3, figsize=(11, 4.6), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(8.8, 3.9), layout="constrained")
     piece(axes)
     legende = [plt.Line2D([], [], color=ORANGE, lw=2.5, label="surface au-dessus de la poudre"),
                Rectangle((0, 0), 1, 1, facecolor=METAL, label="métal"),
                Rectangle((0, 0), 1, 1, facecolor=BLEU, alpha=0.28, label="couches 201 à 225")]
     fig.legend(handles=legende, loc="outside lower center", ncols=3, frameon=False, fontsize=10, labelcolor=ENCRE)
     fig.suptitle("Une pièce X16, coupée à trois endroits (dessin d'après les notices)", fontsize=12, color=ENCRE)
-    fig.savefig(FIGURES / "02_piece_x16.png", dpi=120)
+    fig.savefig(FIGURES / "02_piece_x16.png", dpi=165)
     print("Figures enregistrées : 02_plots.png et 02_piece_x16.png")
 
 

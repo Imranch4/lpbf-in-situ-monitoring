@@ -65,11 +65,11 @@ def coupe_du_bord(ax, couche: int, couches_metal_max: int):
 
 def main() -> None:
     couches_metal_max = charger()["partie_b"]["couches_metal_max_surplomb"]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), width_ratios=[1.35, 1], layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 3.9), width_ratios=[1.35, 1], layout="constrained")
     fig.get_layout_engine().set(w_pad=0.12, h_pad=0.12)
     vue_de_dessus(axes[0], 210)
     coupe_du_bord(axes[1], 210, couches_metal_max)
-    fig.savefig(FIGURES / "04_zones.png", dpi=160, facecolor="white")
+    fig.savefig(FIGURES / "04_zones.png", dpi=165, facecolor="white")
     print("à 45° :", round(largeur_zone_45(couches_metal_max) * 1000), "µm")
     for couche in (201, 210, 220, 225):
         print(f"cylindre, couche {couche} : {largeur_zone_cylindre(couche, couches_metal_max) * 1000:.0f} µm")

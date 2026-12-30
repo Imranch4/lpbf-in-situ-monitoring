@@ -69,8 +69,8 @@ def sobre(ax) -> None:
     ax.tick_params(colors=GRIS, length=0, labelsize=9)
 
 
-def titre(ax, texte: str) -> None:
-    ax.set_title(texte, loc="left", fontsize=12, fontweight="bold", color=ENCRE)
+def titre(ax, texte: str, taille: float = 12) -> None:
+    ax.set_title(texte, loc="left", fontsize=taille, fontweight="bold", color=ENCRE)
 
 
 def ecarts(tests: dict, controles: dict, seuil: float) -> plt.Figure:
@@ -79,7 +79,7 @@ def ecarts(tests: dict, controles: dict, seuil: float) -> plt.Figure:
     bornes = [x for r in analyses.values() for zone in r.values() for x in zone["surface"]["intervalle"]] or [0]
     limite = max(23, -1.08 * min(bornes), 1.5 * max(bornes))  # à droite, il faut la place d'écrire les valeurs
     pas = next((p for p in (10, 20, 50, 100) if limite / p <= 4), 200)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True, sharex=True, layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.9), sharey=True, sharex=True, layout="constrained")
     for ax, (zone, nom) in zip(axes, NOMS.items()):
         ax.axvspan(-seuil, seuil, color="#f3f3f3", zorder=0)
         ax.axvline(0, color=GRIS, lw=1)
@@ -130,7 +130,7 @@ def cartes(table: pd.DataFrame, echelle: tuple[float, float] | None = None) -> p
         bas, haut = np.percentile(valeurs, [2, 98]) if len(valeurs) else (0, 1)
         echelle = float(np.floor(bas / 10) * 10), float(np.ceil(haut / 10) * 10)
     colonnes = max(len(c) for c in choix.values())
-    fig, axes = plt.subplots(len(choix), colonnes, figsize=(1 + 4 * colonnes, 2.8 * len(choix)), sharex=True, sharey=True, squeeze=False, layout="constrained")
+    fig, axes = plt.subplots(len(choix), colonnes, figsize=(0.8 + 3.15 * colonnes, 2.3 * len(choix)), sharex=True, sharey=True, squeeze=False, layout="constrained")
     for rangee, (sens, couches) in zip(axes, choix.items()):
         for ax in rangee[len(couches):]:
             ax.set_visible(False)
@@ -143,7 +143,7 @@ def cartes(table: pd.DataFrame, echelle: tuple[float, float] | None = None) -> p
                 ax.plot([0, FIN_CYLINDRE_MM], [y, y], color=ORANGE, lw=2)
             ax.set_xticks([0, 3, 6, 9])
             ax.set_yticks([0, 2.5, 5], ["0", "2,5", "5"])
-            titre(ax, f"Couche {couche}, {sens}")
+            titre(ax, f"Couche {couche}, {sens}", taille=10)
             sobre(ax)
     for ax in axes[-1]:
         ax.set_xlabel("x (mm)", fontsize=10, color=GRIS)
@@ -169,7 +169,7 @@ def cartes_de_controle(carte: pd.DataFrame, k: float, bornes: tuple[float, float
     pas = next((p for p in (2, 5, 10, 25, 50, 100) if (haut - bas) / (p * k) <= 10), 200) * k
     reperes = [r for r in {-k, 0, k, *np.arange(k, haut, pas), *-np.arange(k, -bas, pas)} if bas < r < haut]
     couche_max, piece_milieu = c["couche"].max(), (c["piece"].min() + c["piece"].max()) / 2
-    fig, axes = plt.subplots(2, 2, figsize=(12, 6.4), sharex=True, sharey=True, layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 5.4), sharex=True, sharey=True, layout="constrained")
     for rangee, (sens, lignes) in zip(axes, (("impair", "couches impaires"), ("pair", "couches paires"))):
         for ax, (zone, nom) in zip(rangee, NOMS.items()):
             g = c[(c["zone"] == zone) & (c["sens"] == sens)]
@@ -194,7 +194,7 @@ def cartes_de_controle(carte: pd.DataFrame, k: float, bornes: tuple[float, float
 
 def enregistrer(fig: plt.Figure, fichier: Path) -> None:
     fig.get_layout_engine().set(w_pad=0.1, h_pad=0.1)
-    fig.savefig(fichier, dpi=130, facecolor="white")
+    fig.savefig(fichier, dpi=165, facecolor="white")
     plt.close(fig)
 
 

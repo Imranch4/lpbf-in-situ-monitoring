@@ -21,7 +21,7 @@ SOL, SURFACE = 5.0, 6.5  # bas et haut de la couche de poudre en cours
 def cadre(ax, titre, sous_titre):
     ax.set(xlim=(0, 10), ylim=(0, 10), xticks=[], yticks=[], aspect="equal")
     ax.set_title(titre, fontsize=12, fontweight="bold", color=ENCRE, pad=6)
-    ax.set_xlabel(sous_titre, fontsize=10, color=ENCRE)
+    ax.set_xlabel(sous_titre, fontsize=9, color=ENCRE)
     for bord in ax.spines.values():
         bord.set_color("#b5b5b5")
 
@@ -108,7 +108,7 @@ def tomographie(ax):
 
 
 def main() -> None:
-    fig, axes = plt.subplots(2, 3, figsize=(12.5, 9.2), layout="constrained")
+    fig, axes = plt.subplots(2, 3, figsize=(10, 7.6), layout="constrained")
     fig.get_layout_engine().set(hspace=0.06, h_pad=0.08)
     coupes = [("correct", "Fusion correcte", "le bain rejoint la couche du dessous"),
               ("manque", "Manque de fusion", "bain trop peu profond : des vides restent"),
@@ -119,7 +119,7 @@ def main() -> None:
     for ax, dessin, titre, detail in (
         (axes[1, 0], camera, "Caméra coaxiale", "elle regarde par le même chemin que le laser"),
         (axes[1, 1], surplomb, "Surplomb", "la poudre évacue mal la chaleur (flèches fines)"),
-        (axes[1, 2], tomographie, "Tomographie X", "un carré = un voxel, la plus petite case de l'image"),
+        (axes[1, 2], tomographie, "Tomographie X", "un carré = un voxel, une case de l'image"),
     ):
         cadre(ax, titre, detail)
         dessin(ax)
@@ -127,7 +127,7 @@ def main() -> None:
                ((POUDRE, "poudre"), (METAL, "métal solide"), (BAIN, "bain de fusion"), (LASER, "laser"), (VIDE, "pore (vide)"))]
     fig.legend(handles=legende, loc="outside lower center", ncols=5, frameon=False, fontsize=10)
     fig.suptitle("Les notions de base, vues en coupe : dessins explicatifs, pas à l'échelle", fontsize=12, color=ENCRE)
-    fig.savefig(SORTIE, dpi=120)
+    fig.savefig(SORTIE, dpi=165)
     print(f"Schéma enregistré : {SORTIE.name}")
 
 
