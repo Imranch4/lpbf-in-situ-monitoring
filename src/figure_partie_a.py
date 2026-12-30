@@ -106,7 +106,7 @@ def controles(ax, resultat: dict, seuil: float) -> None:
     ax.text(seuil + 0.15, -0.62, "seuil utile : 2 %", fontsize=9, color=ENCRE, va="center")
     ax.set_yticks(range(len(lignes)), [n for n, _ in lignes], fontsize=10)
     ax.set(xlim=(0, 12), ylim=(len(lignes) - 0.5, -0.95))
-    ax.set_xlabel("surface gagnée pour 10 W de plus (%), avec intervalle à 95 %", fontsize=10, color=GRIS)
+    ax.set_xlabel("surface gagnée pour 10 W (%), intervalle à 95 %", fontsize=10, color=GRIS)
     ax.set_title("L'effet tient dans tous les contrôles\n", loc="left", fontsize=12, fontweight="bold", color=ENCRE)
     ax.grid(axis="x", color=GRILLE, lw=0.8)
     ax.set_axisbelow(True)
@@ -121,17 +121,17 @@ def main() -> None:
     resultat = json.loads((RESULTATS / "06_partie_a.json").read_text(encoding="utf-8"))
     adaptes = surface.index.difference(REFERENCES)
 
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5), width_ratios=[1.1, 1], layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(10.3, 4.2), width_ratios=[1.1, 1], layout="constrained")
     fig.get_layout_engine().set(w_pad=0.1, h_pad=0.1)
     taille_et_ecart(axes[0], surface)
     carte(axes[1], surface)
-    fig.savefig(FIGURES / "06_regularite.png", dpi=130, facecolor="white")
+    fig.savefig(FIGURES / "06_regularite.png", dpi=165, facecolor="white")
 
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.6), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(10.3, 3.9), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.1, h_pad=0.1)
     meme_endroit(axes[0], surface.loc[adaptes], puissance.loc[adaptes], resultat["A2_effet_puissance"]["pente_px_par_w"])
     controles(axes[1], resultat, regles["partie_a"]["seuil_effet_10w_pct"])
-    fig.savefig(FIGURES / "06_puissance.png", dpi=130, facecolor="white")
+    fig.savefig(FIGURES / "06_puissance.png", dpi=165, facecolor="white")
     print("Figures enregistrées : 06_regularite.png et 06_puissance.png")
 
 

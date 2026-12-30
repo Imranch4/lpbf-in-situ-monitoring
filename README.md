@@ -1,49 +1,92 @@
 # Du laser à la pièce : analyse statistique des signaux in situ en LPBF
 
-[![Tests](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml/badge.svg)](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml)
+[![Tests](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml/badge.svg)](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml) · [**Rapport de 14 pages (PDF)**](docs/rapport.pdf)
 
 **Quels signaux un ingénieur procédé doit-il surveiller pendant la fabrication ?**
 
-En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche de poudre métallique, puis la suivante, jusqu'à former la pièce. Le métal liquide sous le laser s'appelle le bain de fusion. Une caméra rapide le filme : ce sont des signaux in situ, c'est-à-dire mesurés pendant la fabrication.
+En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche de poudre métallique, puis la suivante, jusqu'à former la pièce. Le métal liquide sous le laser s'appelle le bain de fusion. Une caméra rapide le filme : c'est un signal in situ, c'est-à-dire mesuré pendant la fabrication. Ce projet analyse plus de 2 millions de ces images, publiées par le NIST.
 
-Le projet pose deux questions, sur deux expériences du NIST analysées séparément :
+![Le bain de fusion au début d'une ligne](figures/05_images_bain.png)
 
-- **A.** Adapter la puissance du laser à la chaleur accumulée rend-il le bain de fusion plus régulier ? (55 plots tracés sur une plaque nue)
-- **B.** Le bain de fusion se comporte-t-il autrement dans les surplombs, et cela se voit-il dans la tomographie X ? (16 pièces)
+## La réponse
 
-## Avancement
+**La surface du bain est un bon signal pour suivre le procédé, à condition de comparer des images prises au même moment du trajet. Elle ne permet pas de dire qu'une pièce est bonne.**
 
-- [x] 0. Préparation ([détails](docs/00_preparation.md))
-- [x] 1. Comprendre le procédé ([détails](docs/01_comprendre_le_procede.md))
-- [x] 2. Vérifier les données ([détails](docs/02_verifier_les_donnees.md))
-- [x] 3. Étude bibliographique ([détails](docs/03_bibliographie.md))
-- [x] 4. Cahier des charges ([détails](docs/04_cahier_des_charges.md))
-- [x] 5. Partie A : mesurer le bain de fusion ([détails](docs/05_mesurer_le_bain.md))
-- [x] 6. Partie A : puissance adaptée et bain de fusion ([détails](docs/06_puissance_et_regularite.md))
-- [x] 7. Partie B : aligner et filtrer les signaux ([détails](docs/07_aligner_et_filtrer.md))
-- [x] 8. Partie B : surplomb contre zone massive ([détails](docs/08_surplomb_contre_massif.md))
-- [x] 9. Partie B : tomographie X ([détails](docs/09_tomographie.md))
-- [x] 10. Outil Python ([détails](docs/10_outil_python.md))
-- [ ] 11. Rapport
+| Question | Résultat | Conclusion |
+|---|---|---|
+| La puissance change-t-elle la taille du bain ? | +9,5 % de surface pour 10 W, au même endroit du trajet | Effet net |
+| Adapter la puissance à la chaleur accumulée rend-il le bain plus régulier ? | Dispersion de 17,3 % sans adaptation, 18,8 % avec | Pas de conclusion |
+| Le bain change-t-il au-dessus d'un surplomb à 45° ? | +10,1 % de surface, dans 16 pièces sur 16 | Effet net, mais il dépend du trajet du laser |
+| Le bain permet-il de prévoir les pores ? | Trop peu de pores visibles en tomographie | Test non fait, comme prévu par nos règles |
 
-## Installation (Windows)
+La dispersion est l'écart type divisé par la moyenne : plus elle est basse, plus le bain est régulier. Un surplomb est une partie de la pièce construite au-dessus de la poudre, sans métal solide dessous. La tomographie est un scanner à rayons X.
+
+## Ce qu'on a appris
+
+![Écart de surface selon la distance au bord](figures/08_distance_au_bord.png)
+
+- **À 45°, tout se joue au début des lignes.** Le bain grossit dans le premier demi-millimètre quand la ligne commence au bord du surplomb. Quand elle y finit, il ne grossit pas. Cette explication est venue après les tests : elle reste à confirmer sur d'autres couches.
+- **Une alarme qui ignore le trajet du laser se déclenche pour rien.** Dans une couche sur deux, l'ordre des lignes change le bain plus que le surplomb.
+- **L'écart type seul est trompeur.** Il baisse quand le bain rétrécit, même si le bain n'est pas plus régulier.
+- **Un comptage automatique de pores peut être faux.** Les 52 candidats trouvés au cœur du métal sont des défauts du scanner.
+- **Le vrai défaut était ailleurs.** Au plafond du trou, 0,43 à 0,50 mm de métal dépasse de la forme prévue, dans les 16 pièces.
+
+![Trois coupes d'une pièce en tomographie](figures/09_coupes.png)
+
+*En clair, le métal. En orange, la forme prévue.*
+
+## Comment ça marche
+
+```mermaid
+flowchart LR
+  A["Commande du laser<br/>position, puissance"] --> C["Aligner<br/>corriger les retards"]
+  B["Images du bain<br/>10 000 par seconde"] --> M["Mesurer<br/>surface, intensité"] --> C
+  C --> Z["Ranger par zone<br/>surplomb, paroi témoin"]
+  Z --> T["Comparer 16 pièces<br/>tests et contrôles"] --> R["Rapport"]
+```
+
+1. **Les règles d'abord.** Zones, tests, seuils et conclusions possibles sont [écrits avant les résultats](docs/04_cahier_des_charges.md).
+2. **Une pièce compte pour une observation**, même si elle a des milliers d'images. Sinon, tout paraît prouvé.
+3. **Chaque surplomb est comparé à une paroi témoin** de la même pièce, à la même distance du bord.
+4. **Les mesures sont contrôlées.** Sur les 55 plots de la première expérience, elles diffèrent de celles du NIST de 0,79 % au plus (écart médian par plot).
+
+**Outils :** Python, SciPy, statsmodels, scikit-learn, scikit-image, pandas, pytest, GitHub Actions.
+
+## Limites
+
+- **Une seule machine et un seul alliage.** Les 16 pièces ont les mêmes réglages : on ne peut pas comparer de bonnes et de mauvaises pièces.
+- **L'effet de la puissance est mesuré sans poudre**, sur une plaque nue.
+- **Les pores de moins de 30 µm sont invisibles** en tomographie.
+- **L'intensité n'est pas une température**, et aucun lien de cause à effet avec un défaut n'est établi.
+
+Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité.
+
+## Relancer le projet (Windows)
+
+Il faut Python 3.13 et Git.
 
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pip install --no-deps -e .
-.venv\Scripts\python src\verifier_poste.py
 .venv\Scripts\python -m pytest -q
 ```
 
-Les données se téléchargent à part : voir [data/README.md](data/README.md).
-
-## Analyser une fabrication
+Pour analyser la fabrication, il faut d'abord [télécharger les données](data/README.md) (5,8 Go pour cette partie) :
 
 ```powershell
+.venv\Scripts\python src\telecharger.py partie_b --oui
 .venv\Scripts\python -m lpbf_monitoring analyse --build data\raw\partie_b
 ```
 
-Le programme mesure le bain de fusion sur chaque image, compare les surplombs aux parois témoins, puis écrit un rapport avec ses tableaux et ses figures dans `sorties/partie_b/`. Options, fichiers produits et limites : [mode d'emploi](docs/10_outil_python.md).
+L'analyse prend 20 à 28 minutes sur un PC portable et écrit ses tableaux et ses figures dans `sorties/partie_b/` ([mode d'emploi](docs/10_outil_python.md)). Les commandes des autres analyses sont à la fin de chaque document. Le rapport PDF se refait avec `src/ecrire_rapport.py`, à partir de `rapport/rapport.html`.
 
-Projet personnel, sans lien officiel avec le NIST, qui a produit les données.
+## La documentation
+
+[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · [Rapport](docs/rapport.pdf)
+
+## Données et mentions
+
+Données du National Institute of Standards and Technology (NIST, États-Unis), recadrées et annotées en décembre 2026 : [plots sur plaque nue](https://doi.org/10.18434/mds2-2507), [signaux des 16 pièces](https://doi.org/10.18434/mds2-2309), [tomographie](https://doi.org/10.18434/mds2-2514).
+
+Projet personnel, **sans lien officiel** avec le NIST.

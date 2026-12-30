@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Du laser à la pièce : analyse statistique des signaux in situ en LPBF</title>
+<style>
+@page { size: A4; margin: 17mm 18mm 18mm; @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #666; } }
+* { box-sizing: border-box; }
+body { font: 10.2pt/1.5 "Segoe UI", sans-serif; color: #222; margin: 0; }
+a { color: inherit; text-decoration: none; }
+h1 { font-size: 23pt; line-height: 1.15; margin: 0 0 1mm; }
+h2 { font-size: 15pt; line-height: 1.2; margin: 8mm 0 2mm; color: #1b5aa8; break-after: avoid; }
+h3 { font-size: 11pt; margin: 4.5mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.2mm; padding-left: 5.5mm; } li { margin-bottom: .9mm; }
+.sous { font-size: 11pt; color: #555; margin-bottom: 5mm; }
+.resume { background: #eef4fc; border-left: 1mm solid #2a78d6; padding: 3.5mm 4.5mm 1.8mm; margin-bottom: 5mm; }
+.resume h2 { margin-top: 0; }
+.saut { break-after: page; }
+.sommaire { list-style: none; padding: 0; columns: 2; column-gap: 10mm; }
+.sommaire a { display: flex; } .sommaire a::after { content: attr(data-page); margin-left: auto; color: #666; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; line-height: 1.38; margin: 1.5mm 0 3.5mm; break-inside: avoid; }
+th { text-align: left; border-bottom: .4mm solid #888; padding: 1mm 2mm; font-weight: 600; vertical-align: bottom; }
+td { border-bottom: .2mm solid #ddd; padding: 1.2mm 2mm; vertical-align: top; }
+.d { text-align: right; white-space: nowrap; } th.d { white-space: normal; } .court td:nth-last-child(-n+7) { white-space: nowrap; }
+caption { caption-side: top; text-align: left; font-weight: 600; font-size: 9.2pt; margin-bottom: .5mm; }
+figure { margin: 2.5mm 0 4mm; break-inside: avoid; }
+img { width: 100%; display: block; margin: auto; }
+figcaption { font-size: 8.6pt; line-height: 1.4; color: #555; margin-top: 1mm; }
+.sources { font-size: 8.6pt; line-height: 1.38; padding-left: 6.5mm; } .sources li { margin-bottom: 1mm; overflow-wrap: anywhere; } .sources a { color: #1b5aa8; }
+code { font: 9pt Consolas, monospace; } pre { background: #f4f4f2; padding: 2mm 3mm; margin: 1mm 0 2.5mm; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<h1>Du laser à la pièce</h1>
+<p class="sous">Analyse statistique des signaux mesurés pendant une fabrication par fusion laser sur lit de poudre<br>
+Projet personnel, décembre 2026 · github.com/Imranch4/lpbf-in-situ-monitoring</p>
+
+<div class="resume">
+<h2 id="resume">Résumé</h2>
+<p><b>Question.</b> En fusion laser sur lit de poudre (LPBF), une caméra peut filmer le métal liquide pendant toute la fabrication. Quels signaux un ingénieur procédé doit-il surveiller ?</p>
+<p><b>Réponse.</b> La surface du bain de fusion, la petite flaque de métal liquide sous le laser, réagit nettement à la puissance et aux surplombs. Elle peut aider à suivre la stabilité du procédé, à condition de comparer des images prises au même moment du trajet. Elle ne permet pas de dire qu'une pièce est bonne : nos données n'ont pas permis de tester son lien avec les défauts.</p>
+<ol>
+<li><b>Puissance.</b> Au même endroit du trajet, 10 W de plus donnent un bain {{06_partie_a:A2_effet_puissance.effet_10w_pct|1}} % plus grand (50 petits rectangles, ou plots, tracés sur une plaque nue). Nous n'avons pas montré qu'adapter la puissance à la chaleur accumulée rend le bain plus régulier.</li>
+<li><b>Surplomb.</b> Au-dessus d'un surplomb à 45°, le bain est {{08_partie_b:tests.surplomb_45.surface.ecart_pct|1}} % plus grand, dans les 16 pièces. L'écart se concentre sur le premier demi-millimètre des lignes qui commencent au bord.</li>
+<li><b>Défauts.</b> La tomographie montre trop peu de pores pour les relier au bain. Elle montre surtout un autre défaut : au plafond du trou cylindrique de la pièce, {{09_tomographie:description.bavures_mediane_um.plafond_cylindre.min|mm2}} à {{09_tomographie:description.bavures_mediane_um.plafond_cylindre.max|mm2}} mm de métal dépasse de la forme prévue, dans les 16 pièces.</li>
+</ol>
+<p><b>Pour aller plus loin</b>, il faudrait des pièces fabriquées avec des réglages volontairement bons et mauvais. Elles diraient quels défauts le signal trouve, et combien de fausses alertes il donne (section 9).</p>
+</div>
+
+<ol class="sommaire">
+<li><a href="#s1">1. Contexte</a></li>
+<li><a href="#s2">2. Ce que disent les études</a></li>
+<li><a href="#s3">3. Les données</a></li>
+<li><a href="#s4">4. La méthode</a></li>
+<li><a href="#s5">5. Partie A : puissance et bain de fusion</a></li>
+<li><a href="#s6">6. Partie B : surplomb et bain de fusion</a></li>
+<li><a href="#s7">7. Partie B : la pièce finie au scanner</a></li>
+<li><a href="#s8">8. Limites</a></li>
+<li><a href="#s9">9. Perspectives pour l'assurance qualité</a></li>
+<li><a href="#s10">10. Refaire l'analyse</a></li>
+<li><a href="#ref">Références</a></li>
+</ol>
+
+<div class="saut"></div>
+<h2 id="s1" style="margin-top:0">1. Contexte</h2>
+<h3>Le procédé</h3>
+<p>En LPBF, la machine étale une fine couche de poudre métallique, puis un laser fait fondre les zones voulues. Elle recommence couche après couche jusqu'à la fin de la pièce. Sous le laser, le métal liquide forme le <b>bain de fusion</b>, qui avance avec lui et se solidifie derrière.</p>
+<p>Quand l'énergie est mal dosée, des vides peuvent rester dans le métal. Trop peu d'énergie laisse de la poudre mal fondue : c'est le <b>manque de fusion</b> [@katagiri]. Trop d'énergie creuse une cavité de vapeur, le <b>keyhole</b>, qui peut piéger du gaz en se refermant [@huang].</p>
+<p>Les <b>surplombs</b> sont un cas difficile. Ce sont les parties de la pièce construites au-dessus de la poudre, sans métal solide dessous. Or la poudre conduit très mal la chaleur : pour l'Inconel 625, l'alliage de nos données, elle conduit 4,2 à 6,9 % de ce que conduit le métal solide, entre 100 et 500 °C [@zhang]. La chaleur s'accumule, et le bain grossit [@yeung19].</p>
+<figure><img src="01_schema_procede.png" style="width:88%"><figcaption><b>Figure 1.</b> Les notions de base, vues en coupe. Dessins explicatifs, pas à l'échelle.</figcaption></figure>
+<h3>Pourquoi observer la fabrication</h3>
+<p>Certaines pièces complexes sont difficiles à inspecter une fois finies, même avec un scanner à rayons X [@nasa]. D'où l'idée de mesurer des signaux <b>in situ</b>, c'est-à-dire pendant que la pièce se construit. Beaucoup de méthodes ont été proposées, mais un écart demeure avec leur usage réel en industrie [@grasso].</p>
+<h3>Les deux questions</h3>
+<ul>
+<li><b>A.</b> Adapter la puissance du laser à la chaleur accumulée rend-il le bain de fusion plus régulier ?</li>
+<li><b>B.</b> Le bain se comporte-t-il autrement au-dessus des surplombs, et cela se voit-il dans la pièce finie ?</li>
+</ul>
+<p>Elles portent sur deux expériences différentes. Leurs résultats ne sont jamais mélangés.</p>
+
+<h2 id="s2">2. Ce que disent les études</h2>
+<p><b>Une image du bain n'est pas une mesure de température.</b> Avec un capteur placé dans l'axe du laser, le signal lumineux suit la formation du keyhole plus que la température ou la taille du bain [@lane20]. Nous étudions donc la surface et l'intensité séparément. Une autre étude relie les défauts internes à la <i>variabilité</i> du bain, mais son capteur ne voit pas cette variabilité [@schwerz]. Cela invite à regarder la dispersion, pas seulement la moyenne. Certaines formes de bain pourraient aussi signaler des défauts [@scime].</p>
+<p><b>Adapter la puissance semble utile.</b> L'étude à l'origine de nos données A baisse la puissance là où le métal est encore chaud. Pour son meilleur réglage, l'écart type de la surface du bain passe de 76,7 à 60,5 pixels [@yeung20]. Ce réglage a été choisi parmi 50 essais, avec un seul plot par essai : une partie du gain peut venir du hasard.</p>
+<p><b>L'effet d'un surplomb dure plusieurs couches.</b> La part de métal refondue est d'environ 30 % dans une couche normale et de 10 % dans un surplomb. Il faut trois couches de plus pour revenir à la normale [@yang21]. En revanche, sur quatre pièces, la profondeur des bavures sous le surplomb et la taille du bain n'ont pas de corrélation significative [@yang24].</p>
+<p><b>Un pore vu au scanner peut être faux.</b> Une étude ne compte un pore qu'à partir de 8 voxels, les points de l'image 3D [@kim]. Des défauts en forme d'anneau, créés par l'appareil, peuvent aussi être pris pour des pores [@praniewicz].</p>
+<table><caption>Ce que ce projet ajoute</caption>
+<tr><th style="width:46%">Déjà publié</th><th>Notre apport</th></tr>
+<tr><td>Un meilleur réglage choisi parmi 50 plots [@yeung20]</td><td>Tous les plots adaptés comparés aux 5 références, avec l'incertitude</td></tr>
+<tr><td>Surplombs étudiés sur 4 pièces [@yang21, @yang24]</td><td>Un test apparié sur 16 pièces, avec la taille de l'effet</td></tr>
+<tr><td>Bain et bavures sans corrélation significative [@yang24]</td><td>La recherche de pores dans deux zones, avec la limite de détection affichée</td></tr></table>
+<p>C'est un travail de vérification sur des données publiques, pas une découverte. Nos recherches n'ont pas trouvé d'étude qui compare surplomb et zone massive sur ces 16 pièces, ce qui ne prouve pas qu'il n'en existe pas.</p>
+
+<h2 id="s3">3. Les données</h2>
+<p>Elles viennent du National Institute of Standards and Technology (NIST, États-Unis), qui les diffuse gratuitement. Nous avons téléchargé 14,1 Go, et contrôlé l'empreinte de chaque gros fichier.</p>
+<table><tr><th></th><th>Partie A [@donnees_a]</th><th>Partie B, signaux [@donnees_b]</th><th>Partie B, tomographie [@donnees_c]</th></tr>
+<tr><td><b>Contenu</b></td><td>55 plots tracés sur une plaque nue, sans poudre</td><td>16 pièces de 9 × 5 × 5 mm, fabriquées ensemble</td><td>Les 16 mêmes pièces, scannées en 3D</td></tr>
+<tr><td><b>Ce qui varie</b></td><td>La puissance, de 146 à 195 W, à l'intérieur de 50 plots. Les 5 autres restent à 195 W</td><td>La zone dans la pièce : massive, surplomb à 45° ou haut d'un trou cylindrique</td><td>La position dans la pièce</td></tr>
+<tr><td><b>Ce qui ne varie pas</b></td><td>Vitesse et trajet</td><td>Puissance, vitesse, forme, couches de 20 µm</td><td>Appareil et réglages</td></tr>
+<tr><td><b>Mesures utilisées</b></td><td>{{05_accord_nist:images_mesurees|0}} images du bain, 20 000 par seconde</td><td>{{07_commandes_b:images_total|0}} images commandées, 10 000 par seconde, couches 201 à 225 sur 250</td><td>16 volumes, voxels de 11,953 µm</td></tr></table>
+<figure><img src="02_piece_x16.png" style="width:88%"><figcaption><b>Figure 2.</b> La pièce de la partie B, coupée à trois endroits. Les couches étudiées passent par les deux surplombs et par la zone massive.</figcaption></figure>
+<p>Trois constats, faits avant tout calcul, ont changé le projet :</p>
+<ul>
+<li><b>En partie A, la vitesse est constante.</b> Son effet ne peut pas être mesuré. La question de départ, qui portait sur la puissance et la vitesse, a donc été reformulée.</li>
+<li><b>Les 5 plots de référence sont dans la même colonne</b> de la plaque. Un écart avec les autres peut aussi venir de leur position.</li>
+<li><b>En partie B, les 16 pièces ont les mêmes réglages.</b> On peut comparer des zones dans une pièce, pas des bonnes et des mauvaises pièces.</li>
+</ul>
+
+<h2 id="s4">4. La méthode</h2>
+<h3>Des règles écrites avant les résultats</h3>
+<p>On peut toujours trouver après coup le seuil ou le test qui donne raison. Les zones comparées, les tests, les seuils et les conclusions possibles ont donc été fixés par écrit avant de mesurer les images. Nous avions seulement lu les articles cités plus haut. Les précisions ajoutées ensuite sont datées et expliquées dans le dépôt. Aucune ne vient du résultat d'un test. Les analyses faites après coup sont signalées comme telles dans ce rapport.</p>
+<h3>Mesurer le bain sur une image</h3>
+<p>La caméra regarde par le même chemin que le laser, donc le bain reste à peu près au centre. Une image fait 120 × 120 pixels de 8 µm, avec des gris de 0 à 255. Nous en tirons trois mesures :</p>
+<ul>
+<li><b>Surface</b> : nombre de pixels au-dessus d'un gris de 80, le seuil utilisé par le NIST.</li>
+<li><b>Intensité</b> : gris moyen de l'image. Ce n'est pas une température. En partie A, {{05_accord_nist:pixels_satures_pct|0}} % des pixels du bain sont déjà au maximum de la caméra.</li>
+<li><b>Dispersion</b> : écart type de la surface divisé par sa moyenne. Plus elle est basse, plus le bain est régulier.</li>
+</ul>
+<figure><img src="05_images_bain.png"><figcaption><b>Figure 3.</b> Le bain au début d'une ligne. Le contour orange suit le seuil de 80. Images du NIST, recadrées et annotées.</figcaption></figure>
+<p><b>Contrôle.</b> En partie A, le NIST publie ses propres mesures. Sur chacun des 55 plots, l'écart médian avec les nôtres est de {{05_accord_nist:accord.surface.ecart_median_pct_pire_plot|2}} % au plus pour la surface, et la corrélation d'au moins {{05_accord_nist:accord.surface.correlation_pire_plot|3}}.</p>
+<h3>Relier chaque image à la pièce</h3>
+<p>Les images n'ont ni date ni position. Il faut les relier au fichier de commande du laser, puis corriger les retards de la machine : environ 1,3 ms pour le laser et les miroirs, 1,23 ms pour la caméra. La caméra perd aussi quelques images. Comme la première image de chaque ligne est noire, on peut vérifier que rien n'est décalé. C'est le cas pour 40 799 lignes sur 40 800 ; la dernière a perdu sa première image. La couche 223 a perdu 22 images, plus que les 20 permises : elle est écartée.</p>
+<h3>Comparer ce qui est comparable</h3>
+<p>Le bain change près d'un bord, même sans surplomb. Chaque surplomb est donc comparé à une <b>paroi témoin</b> : même distance au bord, mais au moins 50 couches de métal dessous. La zone « surplomb » a 3 couches de métal au plus sous elle. Elle est très étroite, 80 µm à 45°, et contient {{08_partie_b:images_par_piece.surplomb_45|0}} images par pièce.</p>
+<figure><img src="04_zones.png"><figcaption><b>Figure 4.</b> Les zones comparées en partie B : surplombs en orange, parois témoins en bleu.</figcaption></figure>
+<p>Le test porte sur les 12 couches impaires gardées, où les lignes sont perpendiculaires aux bords comparés. Les 12 couches paires servent de contrôle. Un filtre nettoie les cartes, mais les tests utilisent les valeurs brutes : le filtre efface les détails de moins de 0,8 mm environ, dix fois plus larges que la zone.</p>
+<h3>Conclure</h3>
+<p>Mille images d'une même pièce ne sont pas mille preuves, car elles se ressemblent. Les traiter comme indépendantes est une erreur connue, la pseudo-réplication [@lazic]. Chaque plot ou chaque pièce est donc résumé par une seule valeur, et <b>on compare 55 plots ou 16 pièces</b>.</p>
+<ul>
+<li><b>Tests</b> : Mann-Whitney entre deux groupes de plots ; Wilcoxon apparié entre deux zones d'une même pièce.</li>
+<li><b>Correction de Holm</b> : elle rend les tests plus sévères quand on en fait plusieurs, pour limiter les fausses découvertes.</li>
+<li><b>Intervalle à 95 %</b> : obtenu par bootstrap, en tirant au sort les plots ou les pièces 10 000 fois. Le même tirage sert à tester l'effet de la puissance.</li>
+</ul>
+<table><caption>Les quatre conclusions possibles</caption>
+<tr><th style="width:30%">Conclusion</th><th>Condition</th></tr>
+<tr><td>Effet net</td><td>Prouvé (p corrigée &lt; 0,05, intervalle sans zéro) et au moins égal au seuil jugé utile</td></tr>
+<tr><td>Effet réel mais faible</td><td>Prouvé, mais sous le seuil utile</td></tr>
+<tr><td>Pas d'effet important</td><td>Non prouvé, et l'intervalle exclut un effet au moins égal au seuil</td></tr>
+<tr><td>Pas de conclusion</td><td>Tous les autres cas</td></tr></table>
+<p>Les seuils utiles sont nos choix, pas des normes : 5 % pour la surface et l'intensité entre deux zones, 10 % pour la dispersion, 2 % de surface pour 10 W.</p>
+
+<h2 id="s5">5. Partie A : puissance et bain de fusion</h2>
+<h3>La puissance agit nettement sur le bain</h3>
+<p>La machine baisse la puissance là où le métal est chaud, et la chaleur agrandit aussi le bain. Pour ne pas mélanger les deux, nous comparons le même endroit du trajet dans des plots qui y ont reçu des puissances différentes.</p>
+<p><b>Effet net : {{06_partie_a:A2_effet_puissance.effet_10w_pct|+1}} % de surface pour 10 W</b>, avec un intervalle de {{06_partie_a:A2_effet_puissance.intervalle.0|1}} à {{06_partie_a:A2_effet_puissance.intervalle.1|1}} % (p corrigée = {{06_partie_a:A2_effet_puissance.p_holm|4}}). L'effet reste entre {{06_partie_a:A2_controles.puissance_commandee.effet_10w_pct|1}} et {{06_partie_a:A2_controles.sans_4_premieres_images.effet_10w_pct|1}} % dans les cinq contrôles.</p>
+<figure><img src="06_puissance.png"><figcaption><b>Figure 5.</b> À gauche, la surface suit la puissance au même endroit du trajet. À droite, le résultat change peu avec les choix de calcul.</figcaption></figure>
+<p>Connaître la puissance aide aussi à prédire le bain. Sur des plots que le modèle n'a jamais vus, l'erreur moyenne passe de {{06_partie_a:A3_prediction.erreur_sans_puissance_px|1}} à {{06_partie_a:A3_prediction.erreur_avec_puissance_px|1}} pixels, soit {{06_partie_a:A3_prediction.gain_pct|0}} % de moins.</p>
+<h3>La régularité : pas de conclusion</h3>
+<table><caption>Médianes des plots</caption><tr><th></th><th class="d">5 références (195 W)</th><th class="d">50 plots adaptés</th></tr>
+<tr><td>Surface moyenne</td><td class="d">{{06_partie_a:A1_regularite.surface_moyenne_px.0|0}} pixels</td><td class="d">{{06_partie_a:A1_regularite.surface_moyenne_px.1|0}} pixels</td></tr>
+<tr><td>Écart type de la surface</td><td class="d">{{06_partie_a:A1_regularite.ecart_type_median_px.0|1}} pixels</td><td class="d">{{06_partie_a:A1_regularite.ecart_type_median_px.1|1}} pixels</td></tr>
+<tr><td><b>Dispersion</b></td><td class="d"><b>{{06_partie_a:A1_regularite.dispersion_mediane_references_pct|1}} %</b></td><td class="d"><b>{{06_partie_a:A1_regularite.dispersion_mediane_adaptes_pct|1}} %</b></td></tr></table>
+<p>Nous attendions une dispersion plus basse d'au moins 10 % avec la puissance adaptée. Elle est plus haute de {{06_partie_a:A1_regularite.baisse_pct|abs0}} %, avec un intervalle large, d'une hausse de {{06_partie_a:A1_regularite.intervalle.0|abs0}} % à une baisse de {{06_partie_a:A1_regularite.intervalle.1|1}} % (p = {{06_partie_a:A1_regularite.p_holm|2}}). Rien n'indique une amélioration, mais 5 références ne suffisent pas à prouver le contraire : avec un si petit groupe, seul un effet d'au moins {{04_effet_minimal:partie_a_5_contre_50_alpha_sur_2|1}} écart type a de bonnes chances d'être vu.</p>
+<p><b>L'écart type seul est trompeur.</b> Il baisse avec la puissance adaptée, ce qui ressemble à un progrès. Mais le bain est aussi plus petit, donc il varie de moins de pixels. Cinq plots le montrent (losanges de la figure 6) : leur puissance est réduite mais presque constante, et leur écart type baisse déjà autant. L'article d'origine compare des écarts types. Nous retrouvons ses chiffres ({{06_partie_a:comparaison_article.toutes_les_images.references_moyenne_px|1}} et {{06_partie_a:comparaison_article.toutes_les_images.plot_37_px|1}} pixels), mais la dispersion de son meilleur plot ne baisse alors que de {{06_partie_a:comparaison_article.toutes_les_images.dispersion_references_pct|1}} à {{06_partie_a:comparaison_article.toutes_les_images.dispersion_plot_37_pct|1}} %. Pendant le remplissage seul, sans les images noires, elle passe de {{06_partie_a:comparaison_article.remplissage_garde.dispersion_references_pct|1}} à {{06_partie_a:comparaison_article.remplissage_garde.dispersion_plot_37_pct|1}} % : ce plot est donc prometteur, et à refaire plusieurs fois.</p>
+<figure><img src="06_regularite.png"><figcaption><b>Figure 6.</b> À gauche, un point est un plot. À droite, R et T sont les deux réglages de l'adaptation : le rayon et la durée pris en compte pour estimer la chaleur. Ils changent avec la position sur la plaque, donc leur effet ne peut pas en être séparé.</figcaption></figure>
+<p>Dans chaque plot adapté, la surface baisse là où la puissance baisse (corrélation médiane de {{06_partie_a:correlations_simples.toutes.pearson.mediane|2}}). Si la chaleur était exactement compensée, la surface serait stable. La machine semble donc trop corriger. C'est une interprétation, pas un test.</p>
+
+<h2 id="s6">6. Partie B : surplomb et bain de fusion</h2>
+<h3>Les six tests prévus</h3>
+<table class="court"><tr><th>Surplomb</th><th>Mesure</th><th class="d">Surplomb</th><th class="d">Témoin</th><th class="d">Écart</th><th class="d">Intervalle à 95 %</th><th class="d">Pièces en hausse</th><th>Conclusion</th></tr>
+<tr><td rowspan="3"><b>À 45°</b></td><td>Surface (pixels)</td><td class="d">{{08_partie_b:tests.surplomb_45.surface.surplomb|0}}</td><td class="d">{{08_partie_b:tests.surplomb_45.surface.temoin|0}}</td><td class="d">{{08_partie_b:tests.surplomb_45.surface.ecart_pct|+1}} %</td><td class="d">{{08_partie_b:tests.surplomb_45.surface.intervalle.0|+1}} à {{08_partie_b:tests.surplomb_45.surface.intervalle.1|+1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.surface.pieces_en_hausse|0}} / 16</td><td>Effet net</td></tr>
+<tr><td>Intensité (gris)</td><td class="d">{{08_partie_b:tests.surplomb_45.intensite.surplomb|1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.intensite.temoin|1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.intensite.ecart_pct|+1}} %</td><td class="d">{{08_partie_b:tests.surplomb_45.intensite.intervalle.0|+1}} à {{08_partie_b:tests.surplomb_45.intensite.intervalle.1|+1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.intensite.pieces_en_hausse|0}} / 16</td><td>Effet net</td></tr>
+<tr><td>Dispersion (%)</td><td class="d">{{08_partie_b:tests.surplomb_45.dispersion.surplomb|1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.dispersion.temoin|1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.dispersion.ecart_pct|+1}} %</td><td class="d">{{08_partie_b:tests.surplomb_45.dispersion.intervalle.0|+1}} à {{08_partie_b:tests.surplomb_45.dispersion.intervalle.1|+1}}</td><td class="d">{{08_partie_b:tests.surplomb_45.dispersion.pieces_en_hausse|0}} / 16</td><td>Effet net</td></tr>
+<tr><td rowspan="3"><b>Haut du cylindre</b></td><td>Surface (pixels)</td><td class="d">{{08_partie_b:tests.cylindre.surface.surplomb|0}}</td><td class="d">{{08_partie_b:tests.cylindre.surface.temoin|0}}</td><td class="d">{{08_partie_b:tests.cylindre.surface.ecart_pct|+1}} %</td><td class="d">{{08_partie_b:tests.cylindre.surface.intervalle.0|+1}} à {{08_partie_b:tests.cylindre.surface.intervalle.1|+1}}</td><td class="d">{{08_partie_b:tests.cylindre.surface.pieces_en_hausse|0}} / 16</td><td>Effet net</td></tr>
+<tr><td>Intensité (gris)</td><td class="d">{{08_partie_b:tests.cylindre.intensite.surplomb|1}}</td><td class="d">{{08_partie_b:tests.cylindre.intensite.temoin|1}}</td><td class="d">{{08_partie_b:tests.cylindre.intensite.ecart_pct|+1}} %</td><td class="d">{{08_partie_b:tests.cylindre.intensite.intervalle.0|+1}} à {{08_partie_b:tests.cylindre.intensite.intervalle.1|+1}}</td><td class="d">{{08_partie_b:tests.cylindre.intensite.pieces_en_hausse|0}} / 16</td><td>Réel mais faible</td></tr>
+<tr><td>Dispersion (%)</td><td class="d">{{08_partie_b:tests.cylindre.dispersion.surplomb|1}}</td><td class="d">{{08_partie_b:tests.cylindre.dispersion.temoin|1}}</td><td class="d">{{08_partie_b:tests.cylindre.dispersion.ecart_pct|+1}} %</td><td class="d">{{08_partie_b:tests.cylindre.dispersion.intervalle.0|+1}} à {{08_partie_b:tests.cylindre.dispersion.intervalle.1|+1}}</td><td class="d">{{08_partie_b:tests.cylindre.dispersion.pieces_en_hausse|0}} / 16</td><td>Effet net</td></tr></table>
+<p>Ce sont des médianes sur 16 pièces ; l'écart est calculé dans chaque pièce, puis résumé. La p corrigée est de {{08_partie_b:tests.surplomb_45.surface.p_holm|4}} partout, sauf pour l'intensité du cylindre ({{08_partie_b:tests.cylindre.intensite.p_holm|4}}).</p>
+<p><b>Ces conclusions ne suffisent pas.</b> Les contrôles prévus montrent que certains effets dépendent du trajet du laser. À 45°, l'écart de surface disparaît sans les 4 premières images de chaque ligne, et s'inverse dans les couches paires. Sur le cylindre, seule la dispersion garde le même sens partout.</p>
+<figure><img src="08_controles.png"><figcaption><b>Figure 7.</b> Écart de surface dans le test prévu et dans les contrôles. La barre est l'intervalle à 95 %, la bande grise l'écart jugé trop petit pour être utile.</figcaption></figure>
+<h3>À 45°, tout se joue au début des lignes</h3>
+<p><i>Analyse ajoutée après avoir vu les tests : elle sert à comprendre, pas à prouver.</i> Le laser remplit la pièce en aller-retour. Au bord du surplomb, certaines lignes commencent et d'autres finissent. Dans la zone de 80 µm, l'écart est de {{08_debut_et_fin:surplomb_45/début/surface/ecart_pct|+1}} % quand la ligne commence au bord, et de {{08_debut_et_fin:surplomb_45/fin/surface/ecart_pct|+1}} % quand elle y finit.</p>
+<figure><img src="08_distance_au_bord.png"><figcaption><b>Figure 8.</b> Écart de surface entre le bord haut de la pièce, où se trouve le surplomb, et son bord bas. En bleu, les mêmes bords au milieu de la pièce, où il n'y a pas de surplomb. Bande : intervalle à 95 %.</figcaption></figure>
+<ul>
+<li>Même sans surplomb, le bain est 4 à 8 % plus grand du côté haut, à moins de 1 mm du bord. Nous n'en connaissons pas la cause. Une partie des {{08_partie_b:tests.surplomb_45.surface.ecart_pct|1}} % du test prévu vient donc de là.</li>
+<li>Une fois cet écart retiré, le surplomb ajoute {{08_distance_au_bord:surface_px/début/0.24/net_pct|0}} à {{08_distance_au_bord:surface_px/début/0.08/net_pct|0}} points entre 0,08 et 0,48 mm du bord, dans les 16 pièces. L'effet tombe à {{08_distance_au_bord:surface_px/début/0.48/net_pct|0}} points vers 0,6 mm, puis disparaît.</li>
+</ul>
+<p>Une explication possible est la chaleur. Quand une ligne commence au bord, la précédente vient d'y finir, {{08_retour_du_laser:impair/surplomb_45/début/retour_median_ms|0}} ms plus tôt. Au-dessus de la poudre, le métal serait encore chaud. Nos données ne peuvent pas le prouver, car un début de ligne et un retour rapide du laser vont toujours ensemble.</p>
+<p>La baisse de dispersion à 45° est trompeuse. La zone mélange des débuts et des fins de ligne, et ces deux groupes se ressemblent plus sur le surplomb que sur le témoin. En fin de ligne seulement, la dispersion est au contraire plus forte sur le surplomb ({{08_debut_et_fin:surplomb_45/fin/dispersion/ecart_pct|+0}} %).</p>
+<h3>L'ordre des lignes compte autant que la forme</h3>
+<figure><img src="08_cartes.png"><figcaption><b>Figure 9.</b> Surface du bain, moyenne des 16 pièces, valeurs filtrées. En orange, les bords en surplomb. Couches impaires en haut, couches paires en bas.</figcaption></figure>
+<p>Dans les couches paires, les lignes sont parallèles aux bords. Côté témoin, la ligne voisine est toujours déjà passée. Côté surplomb, le bord est la toute première ligne tracée dans 5 couches sur 10 : le métal y est froid, et le bain plus petit. L'écart de {{08_partie_b:controles.couches_paires.surplomb_45.surface.ecart_pct|+1}} % mesure donc surtout l'ordre des lignes.</p>
+<p>Sur le cylindre, le laser ne revient pas au même rythme sur le surplomb et sur le témoin. La forme joue sans doute un rôle, mais nous ne pouvons pas donner son ampleur.</p>
+<h3>Et dans un atelier ? Essai d'une carte de contrôle</h3>
+<p>Une carte de contrôle fixe des limites normales et signale les points qui en sortent. Ici, les limites sont la moyenne de la paroi témoin, plus ou moins 3 écarts types. Un point est la moyenne d'une couche dans une pièce.</p>
+<figure><img src="08_cartes_de_controle.png"><figcaption><b>Figure 10.</b> Points hors limites en orange. Les limites sont approximatives : elles reposent sur 12 couches par pièce, et 6 pour les couches paires à 45°.</figcaption></figure>
+<ul>
+<li><b>La moyenne d'une couche est un signal trop grossier.</b> À 45°, dans les couches impaires, seuls {{08_partie_b:carte_de_controle.surplomb_45_impair.hors_limites|0}} points sur {{08_partie_b:carte_de_controle.surplomb_45_impair.points|0}} sortent des limites, car débuts et fins de ligne sont mélangés.</li>
+<li><b>Une alarme qui ignore le trajet se déclenche pour rien.</b> Dans les couches paires, {{08_partie_b:carte_de_controle.surplomb_45_pair.hors_limites|0}} points sur {{08_partie_b:carte_de_controle.surplomb_45_pair.points|0}} sortent, surtout dans les 5 couches où le métal est froid. Elle signale l'ordre des lignes, pas un défaut.</li>
+</ul>
+
+<h2 id="s7">7. Partie B : la pièce finie au scanner</h2>
+<p>La tomographie X donne une image 3D de l'intérieur des pièces. Chaque volume est d'abord posé sur la forme prévue, avec un écart médian de 25 à 28 µm entre les deux surfaces, soit environ 2 voxels.</p>
+<h3>Trop peu de pores : les deux tests ne sont pas faits</h3>
+<p>Un pore compte au moins 8 voxels, soit environ 30 µm de diamètre. La règle fixée à l'avance demandait 12 pièces avec au moins 5 pores chacune. Il y en a {{09_tomographie:tests.C1.pieces_avec_assez_de_pores|0}} pour comparer les deux zones, et aucune pour relier les pores au bain dans les couches 201 à 225.</p>
+<p>Le premier cas est tentant : {{09_tomographie:tests.C1.pores_surplomb|0}} candidats sous le surplomb, {{09_tomographie:tests.C1.pores_temoin|0}} dans la zone témoin, et une seule pièce manquante. Nous n'avons pas assoupli la règle, car elle ne protégerait plus de rien. Les images montrent d'ailleurs que ces candidats ne sont pas les pores que nous cherchions.</p>
+<figure><img src="09_vrai_ou_faux.png" style="width:76%"><figcaption><b>Figure 11.</b> À gauche, un défaut du scanner : un trait blanc collé au trait noir, sur un arc. À droite, un vrai vide entre des coulures de métal. En orange, la forme prévue.</figcaption></figure>
+<p><i>Tri fait à l'œil, non prévu au départ.</i> Nous avons agrandi un par un les candidats du cœur du métal, du surplomb et du plafond :</p>
+<ul>
+<li><b>Au cœur du métal, {{09_tomographie:description.candidats_par_profondeur.plus_de_500_um.pores|0}} candidats, tous faux.</b> Ce sont des morceaux d'anneaux créés par le scanner.</li>
+<li><b>Sous le surplomb à 45°, aucun pore net.</b> On voit des creux de la peau rugueuse et quelques arcs.</li>
+<li><b>Au plafond du cylindre, de vrais petits vides</b>, {{09_tomographie:description.plafond_cylindre.pores|0}} pour les 16 pièces.</li>
+</ul>
+<h3>Le défaut visible est ailleurs</h3>
+<figure><img src="09_coupes.png"><figcaption><b>Figure 12.</b> Trois coupes de la pièce 12, dont le plafond est le plus proche de la médiane. En clair, le métal. En orange, la forme prévue.</figcaption></figure>
+<p>En surplomb, le métal liquide coule un peu dans la poudre et forme des bavures. Nous avons mesuré leur épaisseur après avoir vu une première image : c'est une description, sans test.</p>
+<table><tr><th>Surface</th><th class="d">Métal en trop, médiane des pièces</th><th class="d">Plus petite et plus grande pièce</th></tr>
+<tr><td>Paroi témoin, verticale</td><td class="d">{{09_tomographie:description.bavures_mediane_um.temoin_45.mediane|0}} µm</td><td class="d">{{09_tomographie:description.bavures_mediane_um.temoin_45.min|0}} à {{09_tomographie:description.bavures_mediane_um.temoin_45.max|0}} µm</td></tr>
+<tr><td>Surplomb à 45°</td><td class="d">{{09_tomographie:description.bavures_mediane_um.surplomb_45.mediane|0}} µm</td><td class="d">{{09_tomographie:description.bavures_mediane_um.surplomb_45.min|0}} à {{09_tomographie:description.bavures_mediane_um.surplomb_45.max|0}} µm</td></tr>
+<tr><td><b>Plafond du cylindre</b>, presque horizontal</td><td class="d"><b>{{09_tomographie:description.bavures_mediane_um.plafond_cylindre.mediane|0}} µm</b></td><td class="d">{{09_tomographie:description.bavures_mediane_um.plafond_cylindre.min|0}} à {{09_tomographie:description.bavures_mediane_um.plafond_cylindre.max|0}} µm</td></tr></table>
+<p>Le bain est plus irrégulier au bord du cylindre, et c'est aussi là que le métal s'affaisse. Les deux observations vont dans le même sens, mais on ne peut pas aller plus loin : pour relier un signal à un défaut, il faut des pièces où ce défaut varie. Ici, les 16 plafonds s'affaissent presque de la même façon.</p>
+
+<h2 id="s8">8. Limites</h2>
+<ul>
+<li><b>Une caméra, une machine, un alliage.</b> Les 16 pièces viennent d'une seule fabrication, et les 55 plots d'une seule plaque. Rien ne dit que les chiffres valent ailleurs.</li>
+<li><b>La partie A est faite sans poudre.</b> L'effet de la puissance reste à mesurer pendant une vraie fabrication.</li>
+<li><b>La taille réelle du métal liquide n'est pas mesurée.</b> Un bain plus lumineux dépasse le seuil sur plus de pixels. Et la profondeur, invisible du dessus, n'est pas connue.</li>
+<li><b>La puissance réelle est plus basse que prévu.</b> En partie B, la machine mesure 186 W au lieu des 195 W commandés.</li>
+<li><b>L'explication du début de ligne est venue après coup.</b> Elle doit être confirmée sur d'autres couches.</li>
+<li><b>La position des images est connue à quelques dizaines de micromètres près</b>, pour une zone de 80 µm. L'effet, lui, s'étend sur environ un demi-millimètre.</li>
+<li><b>Les pores de moins de 30 µm sont invisibles.</b> Dans une étude sur la même machine et le même alliage, les tailles les plus fréquentes étaient de 23 à 24 µm [@kim]. « Aucun pore net » ne veut donc pas dire « aucun pore ».</li>
+<li><b>Aucun lien de cause à effet n'est établi</b> entre un signal et un défaut.</li>
+</ul>
+
+<h2 id="s9">9. Perspectives pour l'assurance qualité</h2>
+<h3>Deux usages à ne pas confondre</h3>
+<p>Une présentation de la NASA sépare clairement deux usages de la surveillance in situ [@nasa] :</p>
+<table><tr><th></th><th style="width:40%">Suivre le procédé</th><th style="width:42%">Juger la pièce</th></tr>
+<tr><td><b>But</b></td><td>Repérer une dérive, savoir où regarder</td><td>Dire si la pièce contient un défaut</td></tr>
+<tr><td><b>Ce qu'il faut</b></td><td>Un contrôle non destructif pour vérifier ce que le signal montre</td><td>Un lien démontré avec les défauts, et une probabilité de détection connue</td></tr>
+<tr><td><b>Nos résultats</b></td><td><b>Des premiers éléments</b></td><td><b>Rien ne le permet aujourd'hui</b></td></tr></table>
+<p>Selon les règles citées dans cette présentation, même une méthode qualifiée ne remplace pas complètement, à ce jour, les contrôles non destructifs. Elle les complète. Ces règles visent le matériel spatial américain : un autre secteur a les siennes, que nous n'avons pas étudiées.</p>
+<h3>Ce qu'on peut surveiller</h3>
+<table><tr><th style="width:27%">Signal</th><th style="width:25%">Ce que nous avons mesuré</th><th style="width:25%">Comment le lire</th><th>Solidité</th></tr>
+<tr><td><b>Surface du bain</b>, au même moment du trajet</td><td>{{06_partie_a:A2_effet_puissance.effet_10w_pct|+1}} % pour 10 W</td><td>Repérer une dérive de la puissance du laser</td><td>Nette, mais mesurée sans poudre</td></tr>
+<tr><td><b>Surface en début de ligne</b>, premier demi-millimètre au bord d'un surplomb à 45°</td><td>{{08_distance_au_bord:surface_px/début/0.24/net_pct|0}} à {{08_distance_au_bord:surface_px/début/0.08/net_pct|0}} points de plus, dans 16 pièces sur 16</td><td>Comparer aux mêmes débuts de ligne, dans une couche de même sens</td><td>Trouvée après coup : à confirmer</td></tr>
+<tr><td><b>Dispersion</b> au-dessus d'un trou</td><td>{{08_partie_b:tests.cylindre.dispersion.ecart_pct|+1}} % au bord du cylindre</td><td>Repérer les zones où le bain est instable</td><td>Même sens dans tous les contrôles ; lien avec l'affaissement non testé</td></tr>
+<tr><td><b>Qualité du signal</b> : images perdues, retards</td><td>De 0 à 22 images perdues par couche</td><td>Écarter une couche mal enregistrée avant de l'interpréter</td><td>Contrôle simple, utile dès maintenant</td></tr></table>
+<p><b>À éviter :</b> lire l'intensité comme une température, fixer une seule limite d'alarme pour toute la couche, ou juger la régularité sur l'écart type seul.</p>
+<h3>Ce qu'il faudrait pour juger une pièce</h3>
+<ol>
+<li><b>Confirmer.</b> Refaire la mesure du début de ligne sur un autre lot de couches de la même fabrication, avec une règle écrite à l'avance. Les données existent déjà.</li>
+<li><b>Créer des défauts connus.</b> C'est l'étape qui manque le plus. Un rapport technique ISO/ASTM publié en 2026 procède ainsi pour un autre capteur coaxial, la photodiode : les seuils de détection sont fixés avec des défauts implantés volontairement, puis validés en tomographie [@iso]. La NASA fait aussi varier la puissance, de 75 à 125 % [@nasa]. Sur notre pièce, on ferait varier la puissance et le trajet près des surplombs.</li>
+<li><b>Vérifier plus finement.</b> Nos voxels de 12 µm ne montrent pas les petits pores. Une étude sur la même machine utilise des voxels de 3,63 µm [@kim].</li>
+<li><b>Mesurer les deux erreurs.</b> La part des défauts trouvés selon leur taille, et le nombre de fausses alertes par pièce. Sans ces deux chiffres, une alarme ne peut pas servir à accepter une pièce.</li>
+<li><b>Tenir la cadence.</b> Le laser trace une couche des 16 pièces en {{11_cadence:duree_trace_s.moyenne|1}} secondes en moyenne, et produit {{11_cadence:images_go.moyenne|2}} Go d'images. Notre programme met 48 à 67 secondes par couche sur un PC portable, soit 3 à 4 fois plus. L'étalement de la poudre laisse un délai en plus, absent de nos fichiers.</li>
+<li><b>Garder la preuve.</b> Chaque décision doit pouvoir être refaite. Notre outil enregistre déjà les réglages utilisés, les couches écartées et la raison. Les mesures d'une couche ne pèsent plus que {{11_cadence:mesures_mo.moyenne|0}} Mo, contre {{11_cadence:images_go.moyenne|2}} Go d'images.</li>
+</ol>
+<p><b>Ce que nous ne proposons pas : corriger le laser automatiquement.</b> En partie A, la puissance était calculée à l'avance, et nous n'avons pas montré de gain de régularité. Une correction trop forte pourrait même en faire perdre. Pour les systèmes qui corrigent le laser en direct, la NASA demande un accord préalable [@nasa]. Le signal devrait d'abord prouver ce qu'il détecte.</p>
+
+<h2 id="s10">10. Refaire l'analyse</h2>
+<p>Tout le code est dans le dépôt, avec un document par étape et la liste des fichiers à télécharger. Une seule commande refait la partie B, des archives du NIST au rapport de résultats, en 20 à 28 minutes sur un PC portable :</p>
+<pre><code>.venv\Scripts\python -m lpbf_monitoring analyse --build data\raw\partie_b</code></pre>
+<p>Des tests automatiques vérifient le code à chaque envoi. L'un d'eux crée une fabrication inventée, où le bain est agrandi de 20 % près du surplomb à 45° et inchangé près du cylindre : l'outil doit retrouver ces deux réponses. Il ne connaît pour l'instant que cette pièce du NIST, et n'a tourné que sur un lot réel. Dans ce rapport, les résultats de nos calculs sont lus directement dans les fichiers de résultats.</p>
+
+<h2 id="ref">Références</h2>
+<ol class="sources">{{references}}</ol>
+<p class="sources" style="padding:0">Sauf mention « Résumé lu », nous avons lu les passages utiles, et l'article de Yeung et Lane (2020) en entier. Images et mesures d'origine : NIST, recadrées et annotées en décembre 2026. Projet personnel, sans lien officiel avec le NIST.</p>
+
+</body>
+</html>

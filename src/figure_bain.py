@@ -32,7 +32,7 @@ def images_du_bain(images: pd.DataFrame, regles: dict) -> None:
     ligne = lignes_longues(images[images["plot"] == 1], 50)
     ligne = ligne[ligne["ligne"] == ligne["ligne"].iloc[0]].set_index("rang")
     film = lire_video(VIDEOS / "RHF_MPM_P01.avi")
-    fig, axes = plt.subplots(1, 4, figsize=(12, 4), layout="constrained")
+    fig, axes = plt.subplots(1, 4, figsize=(9.5, 3.4), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.08, h_pad=0.08)
     for ax, (rang, texte) in zip(axes, [(0, "ignorée"), (1, ""), (9, ""), (40, "")]):
         mesure = ligne.loc[rang]
@@ -50,7 +50,7 @@ def images_du_bain(images: pd.DataFrame, regles: dict) -> None:
     fig.suptitle("Le bain de fusion au début d'une ligne (plot 1, 195 W constants). En orange : le seuil de 80",
                  fontsize=12, color=ENCRE, x=0.01, ha="left")
     fig.supxlabel(SOURCE, fontsize=8.5, color=GRIS, x=0.01, ha="left")
-    fig.savefig(FIGURES / "05_images_bain.png", dpi=130, facecolor="white")
+    fig.savefig(FIGURES / "05_images_bain.png", dpi=165, facecolor="white")
 
 
 def accord(ax, images: pd.DataFrame, regles: dict) -> None:
