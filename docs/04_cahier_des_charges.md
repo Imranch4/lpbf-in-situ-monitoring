@@ -139,5 +139,7 @@ Une règle peut changer à cause des **positions, du nombre d'images ou des rég
 | 30/12/2026 | Largeur de la zone du cylindre : 86 à 342 µm, au lieu de 88 à 560 µm | La machine coupe la pièce au bas de chaque couche. Nous avions pris le haut ([contrôle](07_aligner_et_filtrer.md)) |
 | 30/12/2026 | La position d'une image tient compte du retard de la caméra (1,23 ms) et des miroirs (1,28 ms) | Retards lus dans la notice et mesurés dans les fichiers de la machine |
 | 30/12/2026 | Réserve ajoutée sur B4 à B6 : la paroi témoin du cylindre est plus chaude que son surplomb. Les tests restent les mêmes | La ligne voisine est passée 3 ms plus tôt sur la paroi témoin, contre 14 ms sur le surplomb ([contrôle](08_surplomb_contre_massif.md)). Vu sur les positions, avant les tests |
+| 30/12/2026 | Précisions pour la tomographie. Seuil : à mi-chemin entre les gris de l'air et du métal, pièce par pièce. « Même endroit » : centres à moins de 60 µm. Le bas du surplomb, où il touche la zone de la paroi témoin, n'est compté dans aucune des deux | Points que les règles ne disaient pas. Choisis avant de compter le moindre pore |
+| 30/12/2026 | Mesure ajoutée : l'épaisseur des bavures sous les deux surplombs, et les pores du plafond du cylindre. Description seulement, sans test | La première image de tomographie montre un plafond affaissé, que les règles n'avaient pas prévu |
 
 Aucune de ces modifications ne vient d'un résultat de test. Les quatre premières ont été écrites avant les tests de la partie A, les suivantes avant toute comparaison entre zones de la partie B.

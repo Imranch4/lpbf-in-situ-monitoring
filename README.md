@@ -22,7 +22,7 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 - [x] 6. Partie A : puissance adaptée et bain de fusion ([détails](docs/06_puissance_et_regularite.md))
 - [x] 7. Partie B : aligner et filtrer les signaux ([détails](docs/07_aligner_et_filtrer.md))
 - [x] 8. Partie B : surplomb contre zone massive ([détails](docs/08_surplomb_contre_massif.md))
-- [ ] 9. Partie B : tomographie X
+- [x] 9. Partie B : tomographie X ([détails](docs/09_tomographie.md))
 - [ ] 10. Outil Python
 - [ ] 11. Rapport
 

@@ -123,10 +123,11 @@ def test_filtre_ne_melange_pas_deux_lignes():
 
 # --- Lecture des fichiers ---
 
-def test_pile_tiff_relue(tmp_path):
-    images = np.random.default_rng(0).integers(0, 256, (7, 12, 10), dtype=np.uint8)
+@pytest.mark.parametrize("bits", [8, 16])
+def test_pile_tiff_relue(tmp_path, bits):
+    images = np.random.default_rng(0).integers(0, 2**bits, (7, 12, 10)).astype(f">u{bits // 8}")
     description = b"ImageJ=1.52p\nimages=7\nslices=7\n\x00"
-    champs = [(256, 4, 1, 10), (257, 4, 1, 12), (258, 3, 1, 8 << 16), (270, 2, len(description), 200),
+    champs = [(256, 4, 1, 10), (257, 4, 1, 12), (258, 3, 1, bits << 16), (270, 2, len(description), 200),
               (273, 4, 1, 300), (277, 3, 1, 1 << 16)]
     entete = b"MM\x00\x2a" + struct.pack(">IH", 8, len(champs)) + b"".join(struct.pack(">HHII", *c) for c in champs)
     fichier = tmp_path / "pile.tif"
