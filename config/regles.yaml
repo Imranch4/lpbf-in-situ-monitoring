@@ -51,6 +51,7 @@ tomographie:
   voxels_ignores_pres_surface: 5
   profondeur_zone_um: 500
   artefact_pieces_min: 4      # même endroit dans 4 pièces ou plus : écarté
+  artefact_distance_um: 60    # « même endroit » : centres à moins de 5 voxels
   pieces_min: 12              # il faut au moins 12 pièces sur 16...
   pores_min_par_piece: 5      # ...avec au moins 5 pores chacune, sinon on s'arrête
   seuil_effet: 0.5            # corrélation de rang, entre -1 et 1

@@ -94,12 +94,13 @@ def ouvrir_pile(fichier: Path) -> np.ndarray:
         taille, place = champs[270]
         f.seek(place)
         images = int(re.search(rb"images=(\d+)", f.read(taille)).group(1))
-    if champs[258][1] != 8 or champs.get(259, (1, 1))[1] != 1:  # 259 : compression, 1 = aucune
-        raise ValueError(f"{fichier.name} : image compressée ou pas en 8 bits")
+    bits = champs[258][1]
+    if bits not in (8, 16) or champs.get(259, (1, 1))[1] != 1:  # 259 : compression, 1 = aucune
+        raise ValueError(f"{fichier.name} : image compressée, ou ni en 8 ni en 16 bits")
     largeur, hauteur, debut = champs[256][1], champs[257][1], champs[273][1]
-    if fichier.stat().st_size < debut + images * hauteur * largeur:
+    if fichier.stat().st_size < debut + images * hauteur * largeur * bits // 8:
         raise ValueError(f"{fichier.name} : fichier incomplet")
-    return np.memmap(fichier, dtype=np.uint8, mode="r", offset=debut, shape=(images, hauteur, largeur))
+    return np.memmap(fichier, dtype=f"{ordre}u{bits // 8}", mode="r", offset=debut, shape=(images, hauteur, largeur))
 
 
 def lire_mesures(fichier: Path) -> pd.DataFrame:

@@ -1,0 +1,101 @@
+{
+  "ecart_max_aux_histogrammes_du_nist_en_cases": 1.2024,
+  "pores_trouves": {
+    "cylindre": 115,
+    "milieu": 42,
+    "surplomb_45": 343
+  },
+  "faux_pores_ecartes": 8,
+  "tests": {
+    "C1": {
+      "pieces_avec_assez_de_pores": 11,
+      "pieces_demandees": 12,
+      "fait": false,
+      "pores_surplomb": 94,
+      "pores_temoin": 0,
+      "densite_mediane_surplomb": 0.672,
+      "densite_mediane_temoin": 0.0,
+      "conclusion": "test non fait : trop peu de pores"
+    },
+    "C2": {
+      "pieces_avec_assez_de_pores": 0,
+      "pieces_demandees": 12,
+      "fait": false,
+      "pores_surplomb": 0,
+      "pores_temoin": 0,
+      "densite_mediane_surplomb": 0.0,
+      "densite_mediane_temoin": 0.0,
+      "conclusion": "test non fait : trop peu de pores"
+    }
+  },
+  "description": {
+    "bavures_mediane_um": {
+      "temoin_45": {
+        "mediane": 30.0,
+        "min": 18.0,
+        "max": 48.0
+      },
+      "surplomb_45": {
+        "mediane": 99.0,
+        "min": 78.0,
+        "max": 120.0
+      },
+      "plafond_cylindre": {
+        "mediane": 474.0,
+        "min": 426.0,
+        "max": 498.0
+      }
+    },
+    "candidats_par_profondeur": {
+      "dans_une_bavure": {
+        "pores": 269,
+        "avec_un_eclat_suspect": 4
+      },
+      "0_a_60_um": {
+        "pores": 113,
+        "avec_un_eclat_suspect": 1
+      },
+      "60_a_500_um": {
+        "pores": 58,
+        "avec_un_eclat_suspect": 19
+      },
+      "plus_de_500_um": {
+        "pores": 52,
+        "avec_un_eclat_suspect": 15
+      }
+    },
+    "pores_du_surplomb_45": {
+      "pores": 94,
+      "a_plus_de_60_um_sous_la_forme_prevue": 14,
+      "voxels_max": 303,
+      "voxels_median": 23.5,
+      "hauteur_mm_q10_q90": [
+        2.1131,
+        3.3122
+      ]
+    },
+    "paquet_entre_2_7_et_2_8_mm": {
+      "candidats": 38,
+      "pieces": 14
+    },
+    "seuil_en_ecarts_types_du_bruit_min": 6.2223,
+    "plafond_cylindre": {
+      "pores": 32,
+      "pores_par_piece_min_max": [
+        0,
+        5
+      ],
+      "densite_mediane_mm3": 0.3218,
+      "part_de_vide_mediane_pct": 0.0013
+    },
+    "paroi_cylindre": {
+      "pores": 3,
+      "pores_par_piece_min_max": [
+        0,
+        1
+      ],
+      "densite_mediane_mm3": 0.0,
+      "part_de_vide_mediane_pct": 0.0
+    }
+  }
+}
