@@ -10,8 +10,8 @@ import zipfile
 import numpy as np
 import pandas as pd
 
+from lpbf_monitoring.io import charger
 from mesurer_bain import IMAGES, a_garder
-from regles import charger
 from verifier_commandes import ARCHIVE, RESULTATS, reglages
 
 MESURES_NIST = ARCHIVE.parent / "RHF_Analysis_Results.zip"

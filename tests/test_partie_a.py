@@ -7,8 +7,8 @@ import pandas as pd
 import pytest
 
 from analyser_partie_a import REFERENCES, VOISINS, dispersion, prediction, regularite
-from regles import charger, juger
-from statistiques import baisse_pct, compter, delta_cliff, intervalle, p_bootstrap, pente_meme_endroit, tirer
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import baisse_pct, compter, delta_cliff, intervalle, juger, p_bootstrap, pente_meme_endroit, tirer
 
 RESULTAT = Path(__file__).resolve().parent.parent / "docs" / "resultats" / "06_partie_a.json"
 

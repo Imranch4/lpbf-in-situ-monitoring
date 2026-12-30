@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from verifier_commandes import RESULTATS, ecart_entre_lignes, passages, reglages
+from lpbf_monitoring.signal import passages
+from verifier_commandes import RESULTATS, ecart_entre_lignes, reglages
 
 
 def commande(puissances_diagonales):

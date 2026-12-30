@@ -5,8 +5,9 @@ from pathlib import Path
 import pytest
 
 from effet_minimal import correlation_minimale
-from pieces import largeur_zone_45, largeur_zone_cylindre
-from regles import FAIBLE, INCONNU, NEGLIGEABLE, NET, charger, juger
+from lpbf_monitoring.geometry import largeur_zone_45, largeur_zone_cylindre
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import FAIBLE, INCONNU, NEGLIGEABLE, NET, juger
 
 RACINE = Path(__file__).resolve().parent.parent
 

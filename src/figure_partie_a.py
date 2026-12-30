@@ -14,9 +14,10 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 
 from analyser_partie_a import REFERENCES, VOISINS, dispersion, tableau
-from figure_donnees import BLEU, ENCRE, FIGURES, GRILLE, GRIS, ORANGE, sobre
+from figure_donnees import FIGURES
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.report import BLEU, ENCRE, GRILLE, GRIS, ORANGE, sobre
 from mesurer_bain import IMAGES, a_garder
-from regles import charger
 from verifier_commandes import DUREES_MS, RAYONS_MM, RESULTATS
 
 RAMPE = LinearSegmentedColormap.from_list("bleu", ["#e3effc", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])

@@ -14,10 +14,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from lpbf_monitoring.signal import PAS_S, passages
+
 RACINE = Path(__file__).resolve().parent.parent
 ARCHIVE = RACINE / "data" / "raw" / "partie_a" / "RHF_Command.zip"
 RESULTATS = RACINE / "docs" / "resultats"
-PAS_S = 1e-5  # une ligne du fichier = 10 µs
 
 # Réglages lus sur la figure 4 de Yeung et Lane (2020) : la notice du jeu ne les donne pas.
 # Le plan de la plaque est une grille : R change avec la colonne, T avec la ligne.
@@ -34,20 +35,6 @@ def reglages(plot: int) -> tuple[float, int]:
 def lire_commande(archive: zipfile.ZipFile, plot: int) -> pd.DataFrame:
     contenu = archive.read(f"RHF_Command/RHF_P{plot:02d}_layer0001.csv")
     return pd.read_csv(io.BytesIO(contenu), header=None, names=["x", "y", "puissance", "declenchement"])
-
-
-def passages(commande: pd.DataFrame) -> pd.DataFrame:
-    """Un passage = une période où le laser reste allumé. Une ligne par passage."""
-    allume = np.r_[0, (commande["puissance"].to_numpy() > 0).astype(int), 0]
-    debuts, fins = np.flatnonzero(np.diff(allume) == 1), np.flatnonzero(np.diff(allume) == -1) - 1
-    x, y = commande["x"].to_numpy(), commande["y"].to_numpy()
-    dx, dy = x[fins] - x[debuts], y[fins] - y[debuts]
-    longueur = np.hypot(dx, dy)
-    # Les bords du rectangle sont droits (dx ou dy nul), le remplissage est en diagonale.
-    droit = np.minimum(np.abs(dx), np.abs(dy)) < 0.01
-    return pd.DataFrame({"debut": debuts, "fin": fins, "longueur_mm": longueur,
-                         "vitesse_mm_s": longueur / ((fins - debuts) * PAS_S),
-                         "type": np.where(droit, "contour", "remplissage")})
 
 
 def ecart_entre_lignes(commande: pd.DataFrame, p: pd.DataFrame) -> float:

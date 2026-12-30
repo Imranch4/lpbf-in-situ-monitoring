@@ -1,7 +1,7 @@
 """Géométrie des 16 pièces X16 : où est le métal, et combien il y en a dessous.
 
 Repère d'une pièce, en mm : x de 0 à 9, y de 0 à 5. Dimensions lues sur les notices,
-puis contrôlées dans les fichiers de commande (src/verifier_partie_b.py).
+puis contrôlées dans les fichiers de commande (`src/verifier_partie_b.py`).
 """
 import numpy as np
 

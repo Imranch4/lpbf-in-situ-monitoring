@@ -10,9 +10,11 @@ matplotlib.use("Agg")  # dessine dans un fichier, sans ouvrir de fenêtre
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle
 
-from figure_donnees import BLEU, ENCRE, FIGURES, GRIS, METAL, ORANGE, sobre
-from pieces import CENTRE_MM, EPAISSEUR_MM, bord_45, demi_ouverture, hauteur, largeur_zone_45, largeur_zone_cylindre
-from regles import charger
+from figure_donnees import FIGURES
+from lpbf_monitoring.geometry import (CENTRE_MM, EPAISSEUR_MM, bord_45, demi_ouverture, hauteur, largeur_zone_45,
+                                      largeur_zone_cylindre)
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.report import BLEU, ENCRE, GRIS, METAL, ORANGE, sobre
 
 def vue_de_dessus(ax, couche: int):
     encoche, trou = float(bord_45(couche)), float(demi_ouverture(couche))

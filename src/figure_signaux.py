@@ -12,17 +12,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from figure_donnees import BLEU, ENCRE, FIGURES, GRILLE, GRIS, ORANGE, sobre
-from preparer_partie_b import CADENCE_HZ, MESURES_ZIP, SORTIE, extraire, lire_mesures
-from regles import charger
-from verifier_partie_b import lignes_et_pieces, lire_xypt
+from figure_donnees import FIGURES
+from lpbf_monitoring.io import charger, extraire, lire_mesures
+from lpbf_monitoring.report import BLEU, ENCRE, GRILLE, GRIS, ORANGE, sobre, titre
+from lpbf_monitoring.signal import CADENCE_HZ, lignes_et_pieces
+from preparer_partie_b import SORTIE
+from verifier_partie_b import DOSSIER, lire_xypt
 
 COUCHE = 201
 GRIS_CLAIR = "#8f8f8f"
-
-
-def titre(ax, texte: str) -> None:
-    ax.set_title(texte, loc="left", fontsize=12, fontweight="bold", color=ENCRE)
 
 
 def alignement(axes, table: pd.DataFrame, regles: dict, mesures_zip: Path) -> None:
@@ -98,7 +96,7 @@ def frequences(ax, table: pd.DataFrame, coupure: float) -> None:
     titre(ax, "Le filtre garde les variations lentes")
 
 
-def main(dossier: Path = SORTIE, mesures_zip: Path = MESURES_ZIP) -> None:
+def main(dossier: Path = SORTIE, mesures_zip: Path = DOSSIER / "DAQ_L201-L250.zip") -> None:
     regles = charger()["partie_b"]
     table = pd.read_parquet(dossier / f"L{COUCHE:04d}.parquet")
     for nom, colonnes in (("07_alignement", True), ("07_avant_apres", False)):

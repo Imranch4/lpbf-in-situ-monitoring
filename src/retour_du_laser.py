@@ -11,10 +11,12 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from regles import charger
-from verifier_commandes import PAS_S, RESULTATS
-from verifier_partie_b import lignes_et_pieces, lire_xypt
-from zones import couches_gardees, positions, ranger
+from lpbf_monitoring.features import ranger
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.signal import PAS_S, lignes_et_pieces
+from verifier_commandes import RESULTATS
+from verifier_partie_b import lire_xypt
+from zones import couches_gardees, positions
 
 VITESSE_MM_S = 800
 ECART_VOISINE_MM = 0.12  # l'écart normal entre deux lignes est de 0,093 mm

@@ -6,13 +6,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pieces import bord_45, couches_dessous, demi_ouverture, metal
-from preparer_partie_b import extraire, ouvrir_pile
-from regles import charger
-from signaux import aligner_images, filtrer
+from lpbf_monitoring.features import ranger
+from lpbf_monitoring.geometry import bord_45, couches_dessous, demi_ouverture, metal
+from lpbf_monitoring.io import charger, extraire, ouvrir_pile
+from lpbf_monitoring.signal import aligner_images, filtrer, lignes_et_pieces
 from telecharger import JEUX, a_prendre
-from zones import couches_gardees, ranger
-from verifier_partie_b import lignes_et_pieces
+from zones import couches_gardees
 
 FILTRE = charger()["partie_b"]["filtre"]
 
@@ -148,6 +147,18 @@ def test_extraire_un_fichier_d_une_archive(tmp_path):
             z.writestr(nom, contenu)
     assert extraire(archive, "couche_1.txt", tmp_path).read_bytes() == contenus["couche_1.txt"]
     assert not (tmp_path / "un_seul.zip").exists()
+
+
+def test_fichier_abime_dans_une_archive(tmp_path):
+    """Un seul octet faux au milieu des données : la somme de contrôle le voit."""
+    archive = tmp_path / "abimee.zip"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as z:
+        z.writestr("couche.txt", b"0" * 5000)
+    octets = bytearray(archive.read_bytes())
+    octets[2500] ^= 1
+    archive.write_bytes(octets)
+    with pytest.raises(ValueError, match="abîmé"):
+        extraire(archive, "couche.txt", tmp_path)
 
 
 def test_lignes_attribuees_a_la_bonne_piece():

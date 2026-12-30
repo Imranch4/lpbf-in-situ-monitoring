@@ -11,11 +11,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from bain import lire_video
 from comparer_nist import MESURES_NIST, lire_nist
-from figure_donnees import BLEU, ENCRE, FIGURES, GRILLE, GRIS, ORANGE, sobre
+from figure_donnees import FIGURES
+from lpbf_monitoring.io import charger, lire_video
+from lpbf_monitoring.report import BLEU, ENCRE, GRILLE, GRIS, ORANGE, sobre
 from mesurer_bain import IMAGES, VIDEOS, a_garder
-from regles import charger
 
 SOURCE = "Images : NIST, jeu 10.18434/mds2-2507. Contour et mesures : ce projet."
 DUREE_IMAGE_MS = 0.05  # 20 000 images par seconde

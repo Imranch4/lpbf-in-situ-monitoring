@@ -13,9 +13,10 @@ import numpy as np
 import pandas as pd
 from scipy import ndimage
 
-from figure_donnees import ENCRE, FIGURES
+from figure_donnees import FIGURES
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.report import ENCRE
 from preparer_tomographie import PIECES, situer
-from regles import charger
 from verifier_commandes import RESULTATS
 
 DEMI_VUE_MM = 0.45

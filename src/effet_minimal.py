@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-from regles import charger
+from lpbf_monitoring.io import charger
 
 SORTIE = Path(__file__).resolve().parent.parent / "docs" / "resultats" / "04_effet_minimal.json"
 EXPERIENCES = 4000

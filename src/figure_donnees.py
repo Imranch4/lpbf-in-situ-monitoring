@@ -13,19 +13,11 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Circle, Polygon, Rectangle
 
+from lpbf_monitoring.report import BLEU, ENCRE, GRILLE, GRIS, METAL, ORANGE, sobre
 from verifier_commandes import ARCHIVE, DUREES_MS, RAYONS_MM, RESULTATS, lire_commande
 
 FIGURES = Path(__file__).resolve().parent.parent / "figures"
-ENCRE, GRIS, GRILLE, BLEU, ORANGE, METAL = "#191919", "#666666", "#e7e7e7", "#257de0", "#f47230", "#c9d1da"
 RAMPE = LinearSegmentedColormap.from_list("bleu", ["#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])  # clair = faible
-
-
-def sobre(ax):
-    for bord in ("top", "right"):
-        ax.spines[bord].set_visible(False)
-    for bord in ("left", "bottom"):
-        ax.spines[bord].set_color("#c2c2c2")
-    ax.tick_params(colors=GRIS, length=0, labelsize=9)
 
 
 def plan(ax, table):

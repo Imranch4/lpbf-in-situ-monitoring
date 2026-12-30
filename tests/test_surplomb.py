@@ -5,10 +5,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analyser_partie_b import INDICATEURS, SURPLOMBS, carte_de_controle, correlation_de_rang, par_piece, six_tests
 from expliquer_partie_b import BANDES_MM, au_debut, distances, ecart_entre_bords
-from pieces import bord_45
-from regles import charger, juger
+from lpbf_monitoring.features import par_piece
+from lpbf_monitoring.geometry import bord_45
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import INDICATEURS, SURPLOMBS, carte_de_controle, comparer_tout, correlation_de_rang, juger
 from retour_du_laser import temps_de_retour
 from verifier_commandes import RESULTATS
 
@@ -32,7 +33,7 @@ def pieces_inventees(effet: dict[str, float], bruit: float = 0.1, images: int = 
 # --- Tests prévus ---
 
 def test_effet_connu_retrouve():
-    r = six_tests(par_piece(*pieces_inventees({"surplomb_45": 1.10, "cylindre": 1.0})), REGLES)
+    r = comparer_tout(par_piece(*pieces_inventees({"surplomb_45": 1.10, "cylindre": 1.0})), REGLES)
     surface = r["surplomb_45"]["surface"]
     assert surface["ecart_pct"] == pytest.approx(10, abs=1)
     assert surface["pieces_en_hausse"] == 16 and surface["correlation_de_rang"] == 1

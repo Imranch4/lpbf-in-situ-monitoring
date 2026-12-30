@@ -8,33 +8,12 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from pieces import (CENTRE_MM, DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM, LARGEUR_MM, couches_dessous, largeur_zone_45,
-                    largeur_zone_cylindre)
-from regles import charger
+from lpbf_monitoring.features import ZONES, ranger
+from lpbf_monitoring.geometry import couches_dessous
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.signal import lignes_et_pieces
 from verifier_commandes import RESULTATS
-from verifier_partie_b import lignes_et_pieces, lire_xypt
-
-MARGE_MM = 1e-5  # évite qu'un arrondi fasse changer de zone un point posé sur la limite
-ZONES = ["surplomb_45", "temoin_45", "cylindre", "temoin_cylindre", "massif"]
-
-
-def ranger(table: pd.DataFrame, couche: int, couches_metal_max: int, couches_metal_temoin: int) -> np.ndarray:
-    """Nom de la zone de chaque image, ou chaîne vide.
-
-    Le témoin a la même largeur que le surplomb, le long de la paroi verticale opposée, du même côté de la pièce.
-    """
-    x, y, dessous = (table[c].to_numpy() for c in ("x_mm", "y_mm", "couches_dessous"))
-    droite, gauche = x > DEBUT_SURPLOMB_MM, x < FIN_CYLINDRE_MM
-    paroi = np.minimum(np.abs(y), np.abs(LARGEUR_MM - y))  # distance à la paroi verticale la plus proche
-    zone = np.full(len(table), "", dtype=object)
-    interieur = ~droite & ~gauche & (np.abs(y - CENTRE_MM) < LARGEUR_MM / 2 - 1)
-    zone[interieur] = "massif"
-    zone[droite & (dessous <= couches_metal_max)] = "surplomb_45"
-    zone[gauche & (dessous <= couches_metal_max)] = "cylindre"
-    solide = dessous >= couches_metal_temoin
-    zone[droite & solide & (np.abs(y) < largeur_zone_45(couches_metal_max) - MARGE_MM)] = "temoin_45"
-    zone[gauche & solide & (paroi < largeur_zone_cylindre(couche, couches_metal_max) - MARGE_MM)] = "temoin_cylindre"
-    return zone
+from verifier_partie_b import lire_xypt
 
 
 def positions(couche: int) -> pd.DataFrame:

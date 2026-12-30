@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lpbf-monitoring"
+description = "Analyse les signaux in situ d'une fabrication LPBF du NIST (pièces Overhang X16)"
+dynamic = ["version"]
+requires-python = ">=3.13"
+# Les versions exactes, celles des résultats publiés, sont dans requirements.txt.
+dependencies = ["matplotlib", "numpy", "pandas", "pyarrow", "PyYAML", "scipy", "statsmodels"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lpbf_monitoring*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "lpbf_monitoring.__version__"}
