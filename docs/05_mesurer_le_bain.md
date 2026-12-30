@@ -67,7 +67,7 @@ La comparaison est faite image par image, dans chaque plot.
 ## Refaire les calculs
 
 ```powershell
-.venv\Scripts\python src\telecharger_partie_a.py --oui
+.venv\Scripts\python src\telecharger.py partie_a --oui
 .venv\Scripts\python src\mesurer_bain.py
 .venv\Scripts\python src\comparer_nist.py
 .venv\Scripts\python src\verifier_laser.py

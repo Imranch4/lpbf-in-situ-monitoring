@@ -35,47 +35,48 @@ def lire_video(fichier: Path) -> np.ndarray:
     return couleurs[:, ::-1, :, 0].copy()  # dans un AVI, la première ligne enregistrée est celle du bas
 
 
-def axes_ellipse(masques: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Grand et petit axes (pixels) de l'ellipse qui a la même répartition de pixels que chaque masque.
+def axes_ellipse(image: np.ndarray, x: np.ndarray, y: np.ndarray, nombre: int) -> tuple[np.ndarray, np.ndarray]:
+    """Grand et petit axes (pixels) de l'ellipse qui a la même répartition de pixels que chaque bain.
 
+    image, x, y : pour chaque pixel du bain, numéro de son image et position.
     Même formule que regionprops dans Matlab, utilisé par le NIST.
     """
-    n, hauteur, largeur = masques.shape
-    surface = masques.sum((1, 2)).astype(float)
-    par_colonne, par_ligne = masques.sum(1).astype(float), masques.sum(2).astype(float)
-    x, y = np.arange(largeur), np.arange(hauteur)
+    def moyenne(valeurs):
+        return np.bincount(image, weights=valeurs, minlength=nombre) / surface
+
+    surface = np.bincount(image, minlength=nombre)
     with np.errstate(invalid="ignore", divide="ignore"):  # image vide : résultat « manquant »
-        mx, my = par_colonne @ x / surface, par_ligne @ y / surface
+        mx, my = moyenne(x), moyenne(y)
         # 1/12 : un pixel est un petit carré, pas un point. scikit-image ne l'ajoute pas.
-        uxx = par_colonne @ x**2 / surface - mx**2 + 1 / 12
-        uyy = par_ligne @ y**2 / surface - my**2 + 1 / 12
-        uxy = (masques.astype(np.float32) @ x.astype(np.float32)).astype(float) @ y / surface - mx * my
+        uxx, uyy = moyenne(x * x) - mx**2 + 1 / 12, moyenne(y * y) - my**2 + 1 / 12
+        uxy = moyenne(x * y) - mx * my
         ecart = np.sqrt((uxx - uyy) ** 2 + 4 * uxy**2)
         return 2 * np.sqrt(2 * (uxx + uyy + ecart)), 2 * np.sqrt(2 * np.maximum(uxx + uyy - ecart, 0))
 
 
-def plus_grande_tache(masques: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Garde la plus grande tache de chaque image, et compte les taches.
-
-    Les autres taches sont des gouttes éjectées ou des reflets, pas le bain.
-    """
-    etiquettes, total = ndimage.label(masques, structure=VOISINS)
-    nombre = np.zeros(len(masques), dtype=int)
-    if total == 0:
-        return np.zeros_like(masques), nombre
-    tailles = np.bincount(etiquettes.ravel())[1:]
-    image = np.array([zone[0].start for zone in ndimage.find_objects(etiquettes)])
-    nombre = np.bincount(image, minlength=len(masques))
-    choisie = np.full(len(masques), -1)  # -1 : aucune tache dans l'image
-    ordre = np.argsort(tailles, kind="stable")
-    choisie[image[ordre]] = ordre + 1  # la plus grande est écrite en dernier
-    return etiquettes == choisie[:, None, None], nombre
-
-
 def mesurer(images: np.ndarray, seuil: int) -> dict[str, np.ndarray]:
-    """Surface, longueur et largeur du bain en pixels, intensité en niveaux de gris."""
+    """Surface, longueur et largeur du bain en pixels, intensité en niveaux de gris.
+
+    La surface compte tous les pixels au-dessus du seuil. Longueur et largeur ne gardent que la plus
+    grande tache : les autres sont des gouttes éjectées ou des reflets, pas le bain.
+    """
+    n, hauteur, largeur = images.shape
     masques = images > seuil
-    bain, taches = plus_grande_tache(masques)
-    longueur, largeur = axes_ellipse(bain)
-    return {"surface_px": masques.sum((1, 2)), "longueur_px": longueur, "largeur_px": largeur,
-            "intensite": images.mean((1, 2)), "taches": taches, "pixels_satures": (images == 255).sum((1, 2))}
+    # On ne travaille que sur les pixels allumés, environ 2 % du total : c'est bien plus rapide.
+    allumes = np.flatnonzero(masques)
+    image, reste = np.divmod(allumes, hauteur * largeur)
+    y, x = np.divmod(reste, largeur)
+    etiquettes, total = ndimage.label(masques, structure=VOISINS)
+    tache = etiquettes.ravel()[allumes]
+    tailles = np.bincount(tache, minlength=total + 1)[1:]
+    image_de_la_tache = np.zeros(total + 1, dtype=int)
+    image_de_la_tache[tache] = image
+    image_de_la_tache = image_de_la_tache[1:]
+    ordre = np.argsort(tailles, kind="stable")
+    plus_grande = np.zeros(n, dtype=int)
+    plus_grande[image_de_la_tache[ordre]] = ordre + 1  # la plus grande est écrite en dernier
+    bain = tache == plus_grande[image]
+    longueur, petite = axes_ellipse(image[bain], x[bain], y[bain], n)
+    return {"surface_px": np.bincount(image, minlength=n), "longueur_px": longueur, "largeur_px": petite,
+            "intensite": images.mean((1, 2)), "taches": np.bincount(image_de_la_tache, minlength=n),
+            "pixels_satures": (images == 255).sum((1, 2))}

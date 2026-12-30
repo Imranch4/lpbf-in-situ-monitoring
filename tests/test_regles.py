@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from effet_minimal import correlation_minimale
-from figure_zones import largeur_zone_45, largeur_zone_cylindre
+from pieces import largeur_zone_45, largeur_zone_cylindre
 from regles import FAIBLE, INCONNU, NEGLIGEABLE, NET, charger, juger
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -43,9 +43,9 @@ def test_regles_coherentes():
 
 def test_largeur_des_zones():
     assert largeur_zone_45(3) == pytest.approx(0.08)
-    # À la couche 201 le cylindre est presque à 45°, à la couche 225 il se referme.
-    assert largeur_zone_cylindre(201, 3) == pytest.approx(0.088, abs=0.001)
-    assert largeur_zone_cylindre(225, 3) == pytest.approx(0.560, abs=0.001)
+    # À la couche 201 le cylindre est presque à 45°, à la couche 225 il est presque refermé.
+    assert largeur_zone_cylindre(201, 3) == pytest.approx(0.086, abs=0.001)
+    assert largeur_zone_cylindre(225, 3) == pytest.approx(0.343, abs=0.001)
 
 
 def test_effet_minimal_enregistre():

@@ -1,7 +1,8 @@
-"""Télécharge les fichiers de la partie A et contrôle chacun d'eux.
+"""Télécharge les fichiers utiles du NIST et contrôle chacun d'eux.
 
-Usage : python src/telecharger_partie_a.py            (affiche la taille, ne télécharge rien)
-        python src/telecharger_partie_a.py --oui      (télécharge environ 3,6 Go)
+Usage : python src/telecharger.py partie_a            (affiche la taille, ne télécharge rien)
+        python src/telecharger.py partie_a --oui      (télécharge environ 3,6 Go)
+        python src/telecharger.py partie_b --oui      (télécharge environ 5,8 Go)
 
 Le NIST publie l'empreinte SHA-256 de chaque fichier : une suite de caractères qui change
 si un seul octet est abîmé. Un fichier n'est gardé que si son empreinte est la bonne.
@@ -13,20 +14,25 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-CATALOGUE = "https://data.nist.gov/rmm/records/mds2-2507"
-DOSSIER = Path(__file__).resolve().parent.parent / "data" / "raw" / "partie_a"
-ARCHIVES = {"RHF_Command.zip", "RHF_Encoder.zip", "RHF_Analysis_Results.zip"}
+CATALOGUE = "https://data.nist.gov/rmm/records/"
+DONNEES = Path(__file__).resolve().parent.parent / "data" / "raw"
+JEUX = {
+    "partie_a": ("mds2-2507", {"RHF_Command.zip", "RHF_Encoder.zip", "RHF_Analysis_Results.zip"}),
+    # Couches 201 à 225 : images, commandes, puis positions et puissance mesurées.
+    "partie_b": ("mds2-2309", {"MPMcameraTIF_L201-225.zip", "XYPT_L201-225.zip", "DAQ_L201-L250.zip"}),
+}
 MORCEAU = 1 << 20  # lecture par morceaux de 1 Mo, pour ne pas remplir la mémoire
 
 
-def lire_catalogue() -> list[dict]:
-    with urllib.request.urlopen(CATALOGUE, timeout=60) as reponse:
+def lire_catalogue(numero: str) -> list[dict]:
+    with urllib.request.urlopen(CATALOGUE + numero, timeout=60) as reponse:
         catalogue = json.load(reponse)
     return [c for c in catalogue["ResultData"][0]["components"] if "downloadURL" in c]
 
 
-def a_prendre(composants: list[dict]) -> list[dict]:
-    return [c for c in composants if c["filepath"] in ARCHIVES or c["filepath"].endswith(".avi")]
+def a_prendre(composants: list[dict], archives: set[str]) -> list[dict]:
+    """Les archives voulues, et les vidéos isolées (il n'y en a qu'en partie A)."""
+    return [c for c in composants if c["filepath"] in archives or c["filepath"].endswith(".avi")]
 
 
 def empreinte(fichier: Path) -> str:
@@ -34,7 +40,7 @@ def empreinte(fichier: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def telecharger(composant: dict, dossier: Path = DOSSIER, essais: int = 3) -> str:
+def telecharger(composant: dict, dossier: Path, essais: int = 3) -> str:
     destination = dossier / Path(composant["filepath"]).name
     if composant["filepath"].endswith(".avi"):
         destination = dossier / "videos" / destination.name
@@ -59,16 +65,20 @@ def telecharger(composant: dict, dossier: Path = DOSSIER, essais: int = 3) -> st
 
 def main() -> None:
     analyseur = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    analyseur.add_argument("jeu", choices=JEUX)
     analyseur.add_argument("--oui", action="store_true", help="lance vraiment le téléchargement")
     options = analyseur.parse_args()
-    composants = a_prendre(lire_catalogue())
+    numero, archives = JEUX[options.jeu]
+    composants = a_prendre(lire_catalogue(numero), archives)
+    if manquants := archives - {c["filepath"] for c in composants}:
+        raise SystemExit(f"Absents du catalogue du NIST : {sorted(manquants)}")
     total = sum(c["size"] for c in composants) / 1e9
     print(f"{len(composants)} fichiers, {total:.2f} Go au total", flush=True)
     if not options.oui:
         print("Rien n'a été téléchargé. Ajoutez --oui pour lancer.")
         return
     with ThreadPoolExecutor(max_workers=4) as equipe:
-        for message in equipe.map(telecharger, composants):
+        for message in equipe.map(lambda c: telecharger(c, DONNEES / options.jeu), composants):
             print(message, flush=True)
 
 

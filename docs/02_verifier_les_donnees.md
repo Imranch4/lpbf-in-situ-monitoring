@@ -65,7 +65,7 @@ D'après les notices [2, 3], les réglages sont ceux de la fabrication X4 [4] :
 | Contour | 100 W | 900 mm/s |
 | Remplissage | 195 W | 800 mm/s |
 
-Les lignes sont espacées de 0,1 mm, une couche fait 20 µm, et la pièce en compte 250. Le sens des lignes tourne de 90° à chaque couche.
+Les lignes sont espacées de 0,1 mm d'après la notice (0,093 mm dans les fichiers, [vérifié ensuite](07_aligner_et_filtrer.md)), une couche fait 20 µm, et la pièce en compte 250. Le sens des lignes tourne de 90° à chaque couche.
 
 - **Deux surplombs, pas un seul.** Le surplomb à 45° concerne les couches 51 à 250. Le haut du cylindre est aussi au-dessus de la poudre, et devient presque horizontal vers la couche 225. La zone massive de comparaison est donc le milieu de la pièce.
 - **Le contour est à exclure.** Ses réglages sont différents, et il longe justement les surplombs.
@@ -102,4 +102,4 @@ Une fois décompressées, les images d'une couche occupent environ 0,7 Go (50 00
 - **[4]** Lane, B., Yeung, H. (2020). *Process Monitoring Dataset from the AMMT: Overhang Part X4*. https://doi.org/10.6028/jres.125.027
 - **[5]** Yeung, H., Lane, B. *Residual Heat Factor (RHF) Experiment*. Notice du jeu https://doi.org/10.18434/mds2-2507
 
-La géométrie de la pièce est lue sur les figures des notices, et sera contrôlée avec les fichiers XYPT.
+La géométrie de la pièce est lue sur les figures des notices, puis [contrôlée avec les fichiers XYPT](07_aligner_et_filtrer.md).
