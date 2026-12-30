@@ -91,7 +91,7 @@ Une fois décompressées, les images d'une couche occupent environ 0,7 Go (50 00
 |---|---|---|
 | Cadence de la caméra, partie A | « Jusqu'à 10 000 Hz » dans un tableau de la notice, 20 000 images par seconde dans son texte | 20 000, mesuré dans les commandes |
 | Puissance minimale, partie A | 145 W dans la notice, 146,25 W dans l'article | 146,25 W, mesuré |
-| Baisse de la dispersion du bain | L'article annonce 27 %, avec un écart type de 76,7 puis 60,5 pixels | Ces deux chiffres donnent 21 %. À recalculer |
+| Baisse de la dispersion du bain | L'article annonce 27 %, avec un écart type de 76,7 puis 60,5 pixels | Ces deux chiffres donnent 21 %. [Recalculé ensuite](06_puissance_et_regularite.md) : 76,7 et 60,3 pixels |
 | Pièces cachées sur les photos de couche, X16 | Pièces 1-1 à 1-4 ou 4-1 à 4-4 selon la figure | Sans effet : nous n'utilisons pas ces photos |
 
 ## Sources
