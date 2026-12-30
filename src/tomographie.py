@@ -13,8 +13,8 @@ from scipy.spatial.transform import Rotation
 from skimage.filters import threshold_otsu
 from skimage.measure import marching_cubes
 
-from pieces import (CENTRE_MM, DEBUT_45_MM, DEBUT_SURPLOMB_MM, EPAISSEUR_MM, FIN_CYLINDRE_MM, LARGEUR_MM, LONGUEUR_MM,
-                    RAYON_MM)
+from lpbf_monitoring.geometry import (CENTRE_MM, DEBUT_45_MM, DEBUT_SURPLOMB_MM, EPAISSEUR_MM, FIN_CYLINDRE_MM, LARGEUR_MM,
+                                      LONGUEUR_MM, RAYON_MM)
 
 HAUTEUR_MM = 5.0
 CENTRE_PIECE = np.array([LONGUEUR_MM / 2, LARGEUR_MM / 2, HAUTEUR_MM / 2])

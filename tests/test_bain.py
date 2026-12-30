@@ -6,7 +6,8 @@ import pandas as pd
 import pytest
 from skimage.measure import label, regionprops
 
-from bain import lire_video, mesurer
+from lpbf_monitoring.features import mesurer
+from lpbf_monitoring.io import lire_video
 from mesurer_bain import a_garder, situer
 from telecharger import JEUX, a_prendre
 from verifier_laser import montee, retard

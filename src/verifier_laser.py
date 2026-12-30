@@ -8,8 +8,9 @@ import zipfile
 
 import numpy as np
 
+from lpbf_monitoring.signal import PAS_S, passages
 from mesurer_bain import CODEURS, lire_codeurs
-from verifier_commandes import ARCHIVE, PAS_S, RESULTATS, lire_commande, passages
+from verifier_commandes import ARCHIVE, RESULTATS, lire_commande
 
 PAS_US = PAS_S * 1e6
 MONTEE = 30        # points (300 µs) laissés de côté au début de chaque ligne pour mesurer le retard

@@ -13,11 +13,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pieces import DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM
-from preparer_partie_b import ouvrir_pile
-from regles import charger
+from lpbf_monitoring.geometry import DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM
+from lpbf_monitoring.io import charger, ouvrir_pile
 from telecharger import DONNEES
-from tomographie import (Recalage, bavures, chercher_pores, distance_a_la_surface, niveaux, rayons, recaler, zones_3d,
+from tomographie import (bavures, chercher_pores, distance_a_la_surface, niveaux, rayons, Recalage, recaler, zones_3d,
                          zones_du_plafond)
 from verifier_commandes import RESULTATS
 

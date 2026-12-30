@@ -17,7 +17,8 @@ def est_ignore(chemin: str) -> bool:
 @pytest.mark.parametrize(
     "chemin",
     [".env", ".env.local", "data/raw/notice.pdf", "data/raw/partie_a/RHF_MPM_P01.avi", "data/processed/bain.parquet",
-     "docs/couche.tif", "figures/film.mp4", "notebooks/piece.stl", "src/XYPT_L001-025.zip"],
+     "docs/couche.tif", "figures/film.mp4", "notebooks/piece.stl", "src/XYPT_L001-025.zip",
+     "sorties/partie_b/tests.csv"],
 )
 def test_fichier_bloque(chemin):
     assert est_ignore(chemin)

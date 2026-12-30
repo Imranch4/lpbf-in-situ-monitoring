@@ -7,11 +7,12 @@ import pytest
 from scipy import ndimage
 from scipy.spatial.transform import Rotation
 
-from regles import charger, juger
 from analyser_tomographie import assez_de_pores, compter, mesurer_c1, mesurer_c2
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import juger
 from preparer_tomographie import ZONES_3D, etudier, fichier_de
-from tomographie import (CENTRE_PIECE, PROFONDEUR_MAX, allongement, bavures, chercher_pores, distance_a_la_surface, niveaux, profondeur_sous_la_surface,
-                         rayons, recaler, repetes, zones_3d, zones_du_plafond)
+from tomographie import (CENTRE_PIECE, PROFONDEUR_MAX, allongement, bavures, chercher_pores, distance_a_la_surface, niveaux,
+                         profondeur_sous_la_surface, rayons, recaler, repetes, zones_3d, zones_du_plafond)
 from verifier_commandes import RESULTATS
 
 VOXEL_MM = 0.05  # quatre fois plus gros que les vrais voxels, pour aller vite

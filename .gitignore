@@ -6,6 +6,7 @@
 # Seul le mode d'emploi du dossier est publié.
 data/*
 !data/README.md
+sorties/
 *.tif
 *.tiff
 *.avi

@@ -10,35 +10,19 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from pieces import CENTRE_MM, DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM, LARGEUR_MM, LONGUEUR_MM, bord_45, demi_ouverture
-from regles import charger
-from verifier_commandes import PAS_S, RACINE, RESULTATS, passages
+from lpbf_monitoring import io
+from lpbf_monitoring.geometry import CENTRE_MM, DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM, bord_45, demi_ouverture
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.signal import PAS_S, lignes_et_pieces
+from verifier_commandes import RACINE, RESULTATS
 
 DOSSIER = RACINE / "data" / "raw" / "partie_b"
 COMMANDES = DOSSIER / "XYPT_L201-225.zip"
-PUISSANCE_CONTOUR_W = 100
 
 
 def lire_xypt(couche: int) -> pd.DataFrame:
     with zipfile.ZipFile(COMMANDES) as archive, archive.open(f"XYPT_L{couche:04d}.csv") as f:
-        return pd.read_csv(f, header=None, names=["x", "y", "puissance", "declenchement"], dtype=np.float64)
-
-
-def lignes_et_pieces(commande: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Une ligne par passage du laser, avec le numéro de sa pièce (1 à 16, dans l'ordre de fabrication).
-
-    Chaque pièce commence par son contour. Deuxième tableau : le coin en bas à gauche de chaque pièce.
-    """
-    p = passages(commande)
-    x, y, puissance = (commande[c].to_numpy() for c in ("x", "y", "puissance"))
-    contour = puissance[p["debut"]] == PUISSANCE_CONTOUR_W
-    p["type"] = np.where(contour, "contour", "remplissage")
-    p["piece"] = np.cumsum(contour & ~np.r_[False, contour[:-1]])
-    for nom, points in (("0", p["debut"]), ("1", p["fin"])):
-        p["x" + nom], p["y" + nom] = x[points], y[points]
-    c = p[contour].groupby("piece")
-    coins = pd.DataFrame({"x_mm": np.minimum(c["x0"].min(), c["x1"].min()), "y_mm": np.minimum(c["y0"].min(), c["y1"].min())})
-    return p, coins
+        return io.lire_xypt(f)
 
 
 def controler(couche: int) -> dict:

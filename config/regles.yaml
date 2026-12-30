@@ -30,7 +30,7 @@ partie_b:
   controles_couches_metal: [5, 10]
   couches_metal_min_temoin: 50
   retard_camera_points: 123   # 1,23 ms, d'après la notice de la partie A (même machine)
-  retard_miroirs_points: 128  # 1,28 ms, mesuré : src/preparer_partie_b.py
+  retard_miroirs_points: 128  # 1,28 ms, mesuré : docs/07_aligner_et_filtrer.md
   images_min_par_zone: 30     # par pièce ; sinon on élargit la zone à 5 puis 10 couches
   images_perdues_max_par_couche: 20
   surface_max_image_noire_px: 40 # début de ligne : 24 pixels au plus ; un vrai bain : 69 au moins

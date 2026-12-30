@@ -23,7 +23,7 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 - [x] 7. Partie B : aligner et filtrer les signaux ([détails](docs/07_aligner_et_filtrer.md))
 - [x] 8. Partie B : surplomb contre zone massive ([détails](docs/08_surplomb_contre_massif.md))
 - [x] 9. Partie B : tomographie X ([détails](docs/09_tomographie.md))
-- [ ] 10. Outil Python
+- [x] 10. Outil Python ([détails](docs/10_outil_python.md))
 - [ ] 11. Rapport
 
 ## Installation (Windows)
@@ -31,10 +31,19 @@ Le projet pose deux questions, sur deux expériences du NIST analysées séparé
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip install --no-deps -e .
 .venv\Scripts\python src\verifier_poste.py
 .venv\Scripts\python -m pytest -q
 ```
 
 Les données se téléchargent à part : voir [data/README.md](data/README.md).
+
+## Analyser une fabrication
+
+```powershell
+.venv\Scripts\python -m lpbf_monitoring analyse --build data\raw\partie_b
+```
+
+Le programme mesure le bain de fusion sur chaque image, compare les surplombs aux parois témoins, puis écrit un rapport avec ses tableaux et ses figures dans `sorties/partie_b/`. Options, fichiers produits et limites : [mode d'emploi](docs/10_outil_python.md).
 
 Projet personnel, sans lien officiel avec le NIST, qui a produit les données.

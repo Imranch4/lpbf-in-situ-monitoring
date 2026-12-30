@@ -11,9 +11,9 @@ from scipy import stats
 from sklearn.model_selection import GroupKFold
 from statsmodels.stats.multitest import multipletests
 
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import baisse_pct, compter, delta_cliff, intervalle, juger, p_bootstrap, pente_meme_endroit, tirer
 from mesurer_bain import IMAGES, a_garder
-from regles import charger, juger
-from statistiques import (baisse_pct, compter, delta_cliff, intervalle, p_bootstrap, pente_meme_endroit, tirer)
 from verifier_commandes import RESULTATS, reglages
 
 REFERENCES = [1, 12, 23, 34, 45]

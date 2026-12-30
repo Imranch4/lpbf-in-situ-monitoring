@@ -11,9 +11,10 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from bain import lire_video, mesurer
-from regles import charger
-from verifier_commandes import ARCHIVE, RACINE, lire_commande, passages
+from lpbf_monitoring.features import mesurer
+from lpbf_monitoring.io import charger, lire_video
+from lpbf_monitoring.signal import passages
+from verifier_commandes import ARCHIVE, RACINE, lire_commande
 
 VIDEOS = ARCHIVE.parent / "videos"
 CODEURS = ARCHIVE.parent / "RHF_Encoder.zip"

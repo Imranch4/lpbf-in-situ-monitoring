@@ -18,9 +18,8 @@ from skimage.filters import threshold_otsu
 from statsmodels.stats.multitest import multipletests
 
 from analyser_partie_a import arrondir
-from analyser_partie_b import correlation_de_rang
-from regles import charger, juger
-from statistiques import intervalle, tirer
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import correlation_de_rang, intervalle, juger, tirer
 from telecharger import DONNEES
 from tomographie import repetes
 from verifier_commandes import RESULTATS

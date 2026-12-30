@@ -10,10 +10,11 @@ import numpy as np
 import pandas as pd
 from scipy import ndimage
 
-from figure_donnees import BLEU, ENCRE, FIGURES, GRILLE, GRIS, METAL, ORANGE, sobre
-from pieces import CENTRE_MM, LARGEUR_MM, LONGUEUR_MM, RAYON_MM
+from figure_donnees import FIGURES
+from lpbf_monitoring.geometry import CENTRE_MM, LARGEUR_MM, LONGUEUR_MM, RAYON_MM
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.report import BLEU, ENCRE, GRILLE, GRIS, METAL, ORANGE, sobre
 from preparer_tomographie import situer
-from regles import charger
 from tomographie import HAUTEUR_MM, distance_a_la_surface
 from verifier_commandes import RESULTATS
 

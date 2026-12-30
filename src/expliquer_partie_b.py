@@ -13,10 +13,11 @@ Usage : python src/expliquer_partie_b.py   (après src/preparer_partie_b.py)
 import numpy as np
 import pandas as pd
 
-from analyser_partie_b import INDICATEURS, SURPLOMBS, comparer, lire, mettre_en_zones, par_piece
-from pieces import DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM, LARGEUR_MM, bord_45
-from regles import charger
-from statistiques import intervalle, tirer
+from analyser_partie_b import lire
+from lpbf_monitoring.features import mettre_en_zones, par_piece
+from lpbf_monitoring.geometry import DEBUT_SURPLOMB_MM, FIN_CYLINDRE_MM, LARGEUR_MM, bord_45
+from lpbf_monitoring.io import charger
+from lpbf_monitoring.stats import INDICATEURS, SURPLOMBS, comparer, intervalle, tirer
 from verifier_commandes import RESULTATS
 from zones import couches_gardees
 
