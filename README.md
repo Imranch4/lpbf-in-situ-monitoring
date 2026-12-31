@@ -83,7 +83,7 @@ L'analyse prend 20 à 28 minutes sur un PC portable et écrit ses tableaux et se
 
 ## La documentation
 
-[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · [Rapport](docs/rapport.pdf)
+[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · [Règles de la version 2](docs/12_regles_de_la_version_2.md) · [Rapport](docs/rapport.pdf)
 
 ## Données et mentions
 

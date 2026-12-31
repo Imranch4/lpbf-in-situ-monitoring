@@ -22,12 +22,15 @@ Aucune donnée n'est publiée dans ce dépôt. Les trois jeux viennent du Nation
 | Tomographie : 16 volumes d'images | 4,62 Go |
 | **Total au plus** | **15,3 Go** |
 
-Un programme télécharge les fichiers utiles, puis contrôle l'empreinte de chacun (3,6 Go pour la partie A, 5,8 Go pour la partie B, 4,6 Go pour la tomographie) :
+La [version 2](../docs/12_regles_de_la_version_2.md) ajoute les couches 76 à 100 de la partie B, dans `data/raw/confirmation/` : 3,07 Go d'images, 0,15 Go de fichiers XYPT et 0,46 Go de fichiers DAQ.
+
+Un programme télécharge les fichiers utiles, puis contrôle l'empreinte de chacun (3,6 Go pour la partie A, 5,8 Go pour la partie B, 4,6 Go pour la tomographie, 3,7 Go pour la version 2) :
 
 ```powershell
 .venv\Scripts\python src\telecharger.py partie_a --oui
 .venv\Scripts\python src\telecharger.py partie_b --oui
 .venv\Scripts\python src\telecharger.py tomographie --oui
+.venv\Scripts\python src\telecharger.py confirmation --oui
 ```
 
 Les tailles viennent du catalogue du NIST, consulté le 29 décembre 2026 (1 Go = 1 milliard d'octets). La taille des archives une fois décompressées n'y figure pas.

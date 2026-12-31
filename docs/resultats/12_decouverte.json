@@ -1,0 +1,235 @@
+{
+  "lot": "decouverte",
+  "trajet": {
+    "debut": {
+      "retour_median_ms": 3.72,
+      "images_par_piece_min": 960
+    },
+    "fin": {
+      "retour_median_ms": 12.82,
+      "images_par_piece_min": 960
+    }
+  },
+  "couches": [
+    201,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219,
+    221,
+    225
+  ],
+  "images_min": 946,
+  "tests": {
+    "debut": {
+      "points": 17.7649,
+      "intervalle": [
+        17.2659,
+        18.7446
+      ],
+      "ecart_type_entre_pieces": 1.8382,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "debut_moins_fin": {
+      "points": 16.1696,
+      "intervalle": [
+        14.4426,
+        18.1913
+      ],
+      "ecart_type_entre_pieces": 2.6855,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "fin": {
+      "points": 1.4542,
+      "intervalle": [
+        0.3512,
+        2.5784
+      ],
+      "ecart_type_entre_pieces": 2.3683,
+      "pieces_en_hausse": 12,
+      "pieces": 16,
+      "correlation_de_rang": 0.5588,
+      "p_holm": 0.0507,
+      "conclusion": "pas d'effet important"
+    }
+  },
+  "controles": {
+    "seuil_gris_60": {
+      "debut": {
+        "points": 17.7427,
+        "intervalle": [
+          17.0977,
+          18.962
+        ],
+        "ecart_type_entre_pieces": 1.9354,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "debut_moins_fin": {
+        "points": 14.3323,
+        "intervalle": [
+          13.5214,
+          17.1934
+        ],
+        "ecart_type_entre_pieces": 2.7177,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "fin": {
+        "points": 3.3909,
+        "intervalle": [
+          1.583,
+          3.9425
+        ],
+        "ecart_type_entre_pieces": 2.2275,
+        "pieces_en_hausse": 14,
+        "pieces": 16,
+        "correlation_de_rang": 0.9265,
+        "p_holm": 0.0003,
+        "conclusion": "effet réel mais faible"
+      }
+    },
+    "seuil_gris_100": {
+      "debut": {
+        "points": 17.1354,
+        "intervalle": [
+          16.193,
+          18.1856
+        ],
+        "ecart_type_entre_pieces": 1.7671,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "debut_moins_fin": {
+        "points": 17.1543,
+        "intervalle": [
+          14.7248,
+          19.037
+        ],
+        "ecart_type_entre_pieces": 2.614,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "fin": {
+        "points": -0.07,
+        "intervalle": [
+          -1.0841,
+          1.2909
+        ],
+        "ecart_type_entre_pieces": 2.5696,
+        "pieces_en_hausse": 8,
+        "pieces": 16,
+        "correlation_de_rang": 0.0,
+        "p_holm": 1.0,
+        "conclusion": "pas d'effet important"
+      }
+    },
+    "sans_4_premieres_images": {
+      "debut": {
+        "points": 16.9017,
+        "intervalle": [
+          15.3077,
+          18.0707
+        ],
+        "ecart_type_entre_pieces": 1.9823,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "debut_moins_fin": {
+        "points": 14.8465,
+        "intervalle": [
+          13.1382,
+          16.7259
+        ],
+        "ecart_type_entre_pieces": 3.0468,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "fin": {
+        "points": 1.4542,
+        "intervalle": [
+          0.3512,
+          2.5784
+        ],
+        "ecart_type_entre_pieces": 2.3683,
+        "pieces_en_hausse": 12,
+        "pieces": 16,
+        "correlation_de_rang": 0.5588,
+        "p_holm": 0.0507,
+        "conclusion": "pas d'effet important"
+      }
+    }
+  },
+  "intensite": {
+    "debut": {
+      "points": 12.7654,
+      "intervalle": [
+        11.2959,
+        13.6392
+      ],
+      "ecart_type_entre_pieces": 1.5484,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "debut_moins_fin": {
+      "points": 11.2583,
+      "intervalle": [
+        10.3662,
+        13.0005
+      ],
+      "ecart_type_entre_pieces": 1.8757,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "fin": {
+      "points": 1.3369,
+      "intervalle": [
+        0.0582,
+        2.0104
+      ],
+      "ecart_type_entre_pieces": 2.1557,
+      "pieces_en_hausse": 12,
+      "pieces": 16,
+      "correlation_de_rang": 0.5,
+      "p_holm": 0.0833,
+      "conclusion": "pas d'effet important"
+    }
+  }
+}
