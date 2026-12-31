@@ -8,6 +8,8 @@
 2. **Haut du cylindre.** Le bain y est 5,2 % plus petit et plus irrégulier. Cette irrégularité est le seul signal qui garde le même sens dans tous nos contrôles.
 3. **Un piège pour la surveillance.** Le trajet du laser change la taille du bain au moins autant que le surplomb. Une alarme qui l'ignore se déclencherait souvent pour rien.
 
+> **Mise à jour du 31 décembre 2026.** Nous avons refait la mesure sur les couches 76 à 100. L'effet au début des lignes est **confirmé**. L'écart de 10,1 %, toutes lignes mélangées, **ne se retrouve pas** (−1,4 %), et l'explication par la chaleur de la ligne voisine n'est pas soutenue. Voir [les résultats de la version 2](13_resultats_de_la_version_2.md). Le texte ci-dessous est celui de la version 1.
+
 Les tests étaient [fixés à l'avance](04_cahier_des_charges.md). Tous les chiffres sont dans [08_partie_b.json](resultats/08_partie_b.json).
 
 ## Les six tests prévus

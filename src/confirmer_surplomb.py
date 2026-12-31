@@ -5,7 +5,7 @@ Les règles sont dans docs/12_regles_de_la_version_2.md. Ce programme a été é
 Usage : python src/confirmer_surplomb.py decouverte     (couches 201 à 225, où l'effet a été trouvé : pas une preuve)
         python src/confirmer_surplomb.py confirmation   (couches 76 à 100)
 Il faut d'abord préparer les couches : python -m lpbf_monitoring analyse --build data/raw/partie_b (ou data/raw/confirmation)
-Écrit docs/resultats/12_decouverte.json ou 12_confirmation.json.
+Écrit docs/resultats/12_decouverte.json ou 12_confirmation.json, et 12_distance_confirmation.csv (description, sans verdict).
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
 from analyser_partie_a import arrondir
-from expliquer_partie_b import COLONNES, MARGE_MM, au_debut, distances, ecarts_par_piece
+from expliquer_partie_b import COLONNES, MARGE_MM, au_debut, distances, ecart_entre_bords, ecarts_par_piece
 from lpbf_monitoring import pipeline
 from lpbf_monitoring.io import charger
 from lpbf_monitoring.signal import lignes_et_pieces
@@ -105,6 +105,29 @@ def etudier(table: pd.DataFrame, regles: dict) -> dict:
             "intensite": tester(t, regles, "intensite")}
 
 
+def selon_la_distance(table: pd.DataFrame, regles: dict) -> pd.DataFrame:
+    """Effet à chaque distance du bord. Les lignes courtes n'ont pas d'image loin des deux bords : ces distances sont enlevées."""
+    t = distances(table.assign(moment=np.where(au_debut(table), "début", "fin")))
+    presentes = t.groupby(["moment", "bande", "piece", "partie", "bord"]).size().unstack(["partie", "bord"], fill_value=0).min(axis=1)
+    completes = (presentes >= regles["version_2"]["images_min"]).groupby(level=["moment", "bande"]).all().groupby(level="bande").all()
+    return ecart_entre_bords(t[t["bande"].isin(completes.index[completes])], "surface_px", regles)
+
+
+def couche_par_couche(t: pd.DataFrame) -> dict:
+    """Effet médian des 16 pièces dans chaque couche. Ajouté après avoir vu le résultat : description seulement."""
+    net = ecarts_par_piece(t, "surface_px", ["moment", "couche"])["net"].groupby(level=["moment", "couche"]).median()
+    return {m: {str(c): float(v) for c, v in net[m].items()} for m in ("debut", "fin")}
+
+
+def tests_de_la_version_1(lot: str) -> dict:
+    """Surplomb à 45° contre paroi témoin, calculé par l'outil sur ce lot. Montré, mais sans effet sur le verdict."""
+    t = pd.read_csv(RACINE / "sorties" / LOTS[lot] / "tests.csv")
+    t = t[(t["analyse"] == "test_prevu") & (t["zone"] == "surplomb_45")].set_index("indicateur")
+    return {i: {"ecart_pct": float(x["ecart_pct"]), "intervalle": [float(x["bas_pct"]), float(x["haut_pct"])],
+                "pieces_en_hausse": int(x["pieces_en_hausse"]), "p_holm": float(x["p_holm"]), "conclusion": x["conclusion"]}
+            for i, x in t.iterrows()}
+
+
 def lire_lot(lot: str, regles: dict) -> pd.DataFrame:
     """Couches impaires du lot que l'outil n'a pas écartées."""
     dossier = RACINE / "sorties" / LOTS[lot]
@@ -124,9 +147,14 @@ def main() -> None:
     r = etudier(table, regles)
     if lot == "decouverte":  # ces couches ont servi à trouver l'effet : elles ne peuvent pas le confirmer
         r.pop("verdict"), r.pop("fragile", None)
-    r = {"lot": lot, "trajet": resumer_trajet(r["couches"]), **r}
+    controle = pd.read_csv(RACINE / "sorties" / LOTS[lot] / "couches.csv")
+    r = {"lot": lot, "images_mesurees": int(controle["images"].sum()),
+         "couches_ecartees": controle.loc[controle["ecartee"].notna(), "couche"].tolist(), "trajet": resumer_trajet(r["couches"]), **r,
+         "couche_par_couche": couche_par_couche(pres_du_bord(table, regles)), "tests_de_la_version_1": tests_de_la_version_1(lot)}
     texte = json.dumps(arrondir(r), indent=2, ensure_ascii=False)
     (RESULTATS / f"12_{lot}.json").write_text(texte + "\n", encoding="utf-8")
+    if lot == "confirmation":
+        selon_la_distance(table, regles).round(2).to_csv(RESULTATS / "12_distance_confirmation.csv", index=False, lineterminator="\n")
     print(texte)
 
 
