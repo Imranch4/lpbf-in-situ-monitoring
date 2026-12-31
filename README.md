@@ -1,6 +1,6 @@
 # Du laser à la pièce : analyse statistique des signaux in situ en LPBF
 
-[![Tests](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml/badge.svg)](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml) · [**Rapport de 14 pages (PDF)**](docs/rapport.pdf)
+[![Tests](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml/badge.svg)](https://github.com/Imranch4/lpbf-in-situ-monitoring/actions/workflows/tests.yml) · [**Rapport de 15 pages (PDF)**](docs/rapport.pdf)
 
 **Quels signaux un ingénieur procédé doit-il surveiller pendant la fabrication ?**
 
@@ -61,7 +61,7 @@ flowchart LR
 - **Les pores de moins de 30 µm sont invisibles** en tomographie.
 - **L'intensité n'est pas une température**, et aucun lien de cause à effet avec un défaut n'est établi.
 
-Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité. Il décrit la version 1 : les résultats sur les couches 76 à 100 n'y sont pas encore.
+Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité.
 
 ## Relancer le projet (Windows)
 
