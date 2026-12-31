@@ -1,0 +1,304 @@
+{
+  "lot": "confirmation",
+  "images_mesurees": 1455192,
+  "couches_ecartees": [
+    84,
+    96
+  ],
+  "trajet": {
+    "debut": {
+      "retour_median_ms": 3.72,
+      "images_par_piece_min": 960
+    },
+    "fin": {
+      "retour_median_ms": 6.72,
+      "images_par_piece_min": 960
+    }
+  },
+  "couches": [
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99
+  ],
+  "images_min": 948,
+  "verdict": "confirmé",
+  "fragile": false,
+  "tests": {
+    "debut": {
+      "points": 13.0837,
+      "intervalle": [
+        12.2411,
+        14.4411
+      ],
+      "ecart_type_entre_pieces": 1.6924,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "debut_moins_fin": {
+      "points": 12.9889,
+      "intervalle": [
+        9.7639,
+        14.2313
+      ],
+      "ecart_type_entre_pieces": 3.0761,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "fin": {
+      "points": 0.0267,
+      "intervalle": [
+        -1.3613,
+        3.8902
+      ],
+      "ecart_type_entre_pieces": 3.2242,
+      "pieces_en_hausse": 8,
+      "pieces": 16,
+      "correlation_de_rang": 0.2206,
+      "p_holm": 0.4637,
+      "conclusion": "pas d'effet important"
+    }
+  },
+  "controles": {
+    "seuil_gris_60": {
+      "debut": {
+        "points": 13.5427,
+        "intervalle": [
+          13.166,
+          14.8359
+        ],
+        "ecart_type_entre_pieces": 1.985,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "debut_moins_fin": {
+        "points": 11.9856,
+        "intervalle": [
+          9.3204,
+          13.2643
+        ],
+        "ecart_type_entre_pieces": 3.3297,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "fin": {
+        "points": 1.3467,
+        "intervalle": [
+          0.1572,
+          4.5541
+        ],
+        "ecart_type_entre_pieces": 2.9035,
+        "pieces_en_hausse": 12,
+        "pieces": 16,
+        "correlation_de_rang": 0.6471,
+        "p_holm": 0.0214,
+        "conclusion": "effet réel mais faible"
+      }
+    },
+    "seuil_gris_100": {
+      "debut": {
+        "points": 12.127,
+        "intervalle": [
+          11.5984,
+          13.4379
+        ],
+        "ecart_type_entre_pieces": 1.7033,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "debut_moins_fin": {
+        "points": 13.3478,
+        "intervalle": [
+          9.5478,
+          14.4066
+        ],
+        "ecart_type_entre_pieces": 2.9113,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "fin": {
+        "points": -1.0393,
+        "intervalle": [
+          -2.5318,
+          2.8813
+        ],
+        "ecart_type_entre_pieces": 3.4769,
+        "pieces_en_hausse": 6,
+        "pieces": 16,
+        "correlation_de_rang": -0.0294,
+        "p_holm": 0.9399,
+        "conclusion": "pas d'effet important"
+      }
+    },
+    "sans_4_premieres_images": {
+      "debut": {
+        "points": 13.2884,
+        "intervalle": [
+          12.5717,
+          13.9633
+        ],
+        "ecart_type_entre_pieces": 1.5523,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "debut_moins_fin": {
+        "points": 13.2549,
+        "intervalle": [
+          10.2085,
+          14.2154
+        ],
+        "ecart_type_entre_pieces": 2.7152,
+        "pieces_en_hausse": 16,
+        "pieces": 16,
+        "correlation_de_rang": 1.0,
+        "p_holm": 0.0001,
+        "conclusion": "effet net"
+      },
+      "fin": {
+        "points": 0.0267,
+        "intervalle": [
+          -1.3613,
+          3.8902
+        ],
+        "ecart_type_entre_pieces": 3.2242,
+        "pieces_en_hausse": 8,
+        "pieces": 16,
+        "correlation_de_rang": 0.2206,
+        "p_holm": 0.4637,
+        "conclusion": "pas d'effet important"
+      }
+    }
+  },
+  "intensite": {
+    "debut": {
+      "points": 10.1244,
+      "intervalle": [
+        9.0701,
+        11.3113
+      ],
+      "ecart_type_entre_pieces": 1.4186,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "debut_moins_fin": {
+      "points": 9.3245,
+      "intervalle": [
+        7.8791,
+        10.6577
+      ],
+      "ecart_type_entre_pieces": 2.2172,
+      "pieces_en_hausse": 16,
+      "pieces": 16,
+      "correlation_de_rang": 1.0,
+      "p_holm": 0.0001,
+      "conclusion": "effet net"
+    },
+    "fin": {
+      "points": 0.3129,
+      "intervalle": [
+        -0.63,
+        2.9734
+      ],
+      "ecart_type_entre_pieces": 2.3292,
+      "pieces_en_hausse": 8,
+      "pieces": 16,
+      "correlation_de_rang": 0.3529,
+      "p_holm": 0.2312,
+      "conclusion": "pas d'effet important"
+    }
+  },
+  "couche_par_couche": {
+    "debut": {
+      "77": 7.1259,
+      "79": 7.0198,
+      "81": 10.0233,
+      "83": 12.0497,
+      "85": 15.5948,
+      "87": 11.9599,
+      "89": 12.0697,
+      "91": 15.6357,
+      "93": 16.6522,
+      "95": 15.6803,
+      "97": 15.7321,
+      "99": 17.3251
+    },
+    "fin": {
+      "77": -2.7219,
+      "79": 0.9324,
+      "81": -3.009,
+      "83": 1.661,
+      "85": -0.3165,
+      "87": 2.8895,
+      "89": 1.0141,
+      "91": 1.4083,
+      "93": -2.8235,
+      "95": 2.9805,
+      "97": 1.428,
+      "99": 0.7214
+    }
+  },
+  "tests_de_la_version_1": {
+    "surface": {
+      "ecart_pct": -1.4479,
+      "intervalle": [
+        -1.8162,
+        0.2344
+      ],
+      "pieces_en_hausse": 5,
+      "p_holm": 0.2498,
+      "conclusion": "pas d'effet important"
+    },
+    "intensite": {
+      "ecart_pct": -0.175,
+      "intervalle": [
+        -1.0758,
+        0.9545
+      ],
+      "pieces_en_hausse": 7,
+      "p_holm": 0.9908,
+      "conclusion": "pas d'effet important"
+    },
+    "dispersion": {
+      "ecart_pct": 0.3086,
+      "intervalle": [
+        -2.6683,
+        6.6788
+      ],
+      "pieces_en_hausse": 8,
+      "p_holm": 0.9908,
+      "conclusion": "pas d'effet important"
+    }
+  }
+}

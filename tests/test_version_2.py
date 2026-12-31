@@ -103,6 +103,19 @@ def test_les_premieres_couches_ne_donnent_pas_de_verdict():
             assert x["conclusion"] == juger(x["points"], *x["intervalle"], x["p_holm"], V2["seuil_points"], REGLES["alpha"])
 
 
+def test_resultat_publie():
+    """Le verdict publié est bien celui des règles, sur les couches prévues et pour les 16 pièces."""
+    r = json.loads((RESULTATS / "12_confirmation.json").read_text(encoding="utf-8"))
+    assert set(r["couches"]) <= set(range(77, 100, 2)) and len(r["couches"]) >= V2["couches_min"]
+    assert r["images_min"] >= V2["images_min"]
+    assert r["verdict"] == verdict(r["tests"]) == "confirmé"
+    assert r["fragile"] == fragile(r["controles"], V2["seuil_points"])
+    for tests in (r["tests"], r["intensite"], *r["controles"].values()):
+        for x in tests.values():
+            assert x["pieces"] == 16
+            assert x["conclusion"] == juger(x["points"], *x["intervalle"], x["p_holm"], V2["seuil_points"], REGLES["alpha"])
+
+
 def test_archive_des_commandes(tmp_path):
     for lot, nom in (("partie_b", "XYPT_L201-225.zip"), ("confirmation", "XYPT_L076-100.zip")):
         (tmp_path / lot).mkdir()

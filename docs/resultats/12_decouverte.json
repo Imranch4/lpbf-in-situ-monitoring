@@ -1,5 +1,9 @@
 {
   "lot": "decouverte",
+  "images_mesurees": 2149566,
+  "couches_ecartees": [
+    223
+  ],
   "trajet": {
     "debut": {
       "retour_median_ms": 3.72,
@@ -230,6 +234,68 @@
       "correlation_de_rang": 0.5,
       "p_holm": 0.0833,
       "conclusion": "pas d'effet important"
+    }
+  },
+  "couche_par_couche": {
+    "debut": {
+      "201": 20.4845,
+      "203": 14.3587,
+      "205": 20.9266,
+      "207": 19.624,
+      "209": 19.9657,
+      "211": 17.9244,
+      "213": 22.6476,
+      "215": 17.2239,
+      "217": 15.6987,
+      "219": 16.4884,
+      "221": 16.5619,
+      "225": 15.8641
+    },
+    "fin": {
+      "201": -0.2051,
+      "203": 2.8243,
+      "205": 1.9164,
+      "207": 0.5075,
+      "209": 0.2525,
+      "211": 0.5849,
+      "213": -0.0413,
+      "215": 2.0281,
+      "217": 2.4678,
+      "219": 1.4762,
+      "221": 1.7638,
+      "225": 0.2305
+    }
+  },
+  "tests_de_la_version_1": {
+    "surface": {
+      "ecart_pct": 10.0763,
+      "intervalle": [
+        8.2849,
+        10.4792
+      ],
+      "pieces_en_hausse": 16,
+      "p_holm": 0.0002,
+      "conclusion": "effet net"
+    },
+    "intensite": {
+      "ecart_pct": 8.3106,
+      "intervalle": [
+        7.4144,
+        9.0462
+      ],
+      "pieces_en_hausse": 16,
+      "p_holm": 0.0002,
+      "conclusion": "effet net"
+    },
+    "dispersion": {
+      "ecart_pct": -14.9168,
+      "intervalle": [
+        -16.2399,
+        -11.4865
+      ],
+      "pieces_en_hausse": 1,
+      "p_holm": 0.0002,
+      "conclusion": "effet net"
     }
   }
 }

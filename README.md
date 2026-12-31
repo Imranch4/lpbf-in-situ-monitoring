@@ -4,7 +4,7 @@
 
 **Quels signaux un ingénieur procédé doit-il surveiller pendant la fabrication ?**
 
-En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche de poudre métallique, puis la suivante, jusqu'à former la pièce. Le métal liquide sous le laser s'appelle le bain de fusion. Une caméra rapide le filme : c'est un signal in situ, c'est-à-dire mesuré pendant la fabrication. Ce projet analyse plus de 2 millions de ces images, publiées par le NIST.
+En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche de poudre métallique, puis la suivante, jusqu'à former la pièce. Le métal liquide sous le laser s'appelle le bain de fusion. Une caméra rapide le filme : c'est un signal in situ, c'est-à-dire mesuré pendant la fabrication. Ce projet analyse plus de 3,6 millions de ces images, publiées par le NIST.
 
 ![Le bain de fusion au début d'une ligne](figures/05_images_bain.png)
 
@@ -16,16 +16,18 @@ En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche d
 |---|---|---|
 | La puissance change-t-elle la taille du bain ? | +9,5 % de surface pour 10 W, au même endroit du trajet | Effet net |
 | Adapter la puissance à la chaleur accumulée rend-il le bain plus régulier ? | Dispersion de 17,3 % sans adaptation, 18,8 % avec | Pas de conclusion |
-| Le bain change-t-il au-dessus d'un surplomb à 45° ? | +10,1 % de surface, dans 16 pièces sur 16 | Effet net, mais il dépend du trajet du laser |
+| Le bain grossit-il au bord d'un surplomb à 45°, quand la ligne y commence ? | +13 points de surface, dans 16 pièces sur 16 | Confirmé sur des couches jamais regardées |
+| Et si on mélange toutes les lignes ? | +10,1 % dans les couches 201 à 225, −1,4 % dans les couches 76 à 100 | Ne se généralise pas |
 | Le bain permet-il de prévoir les pores ? | Trop peu de pores visibles en tomographie | Test non fait, comme prévu par nos règles |
 
-La dispersion est l'écart type divisé par la moyenne : plus elle est basse, plus le bain est régulier. Un surplomb est une partie de la pièce construite au-dessus de la poudre, sans métal solide dessous. La tomographie est un scanner à rayons X.
+La dispersion est l'écart type divisé par la moyenne : plus elle est basse, plus le bain est régulier. Un surplomb est une partie de la pièce construite au-dessus de la poudre, sans métal solide dessous. Un point est une différence entre deux pourcentages : ici, on a retiré l'écart qui existe aussi sans surplomb. La tomographie est un scanner à rayons X.
 
 ## Ce qu'on a appris
 
-![Écart de surface selon la distance au bord](figures/08_distance_au_bord.png)
+![Effet du surplomb sur la surface du bain, selon la distance au bord](figures/12_confirmation.png)
 
-- **À 45°, tout se joue au début des lignes.** Le bain grossit dans le premier demi-millimètre quand la ligne commence au bord du surplomb. Quand elle y finit, il ne grossit pas. Cette explication est venue après les tests : elle reste à confirmer sur d'autres couches.
+- **À 45°, tout se joue au début des lignes.** Le bain grossit dans le premier demi-millimètre quand la ligne commence au bord du surplomb. Quand elle y finit, il ne grossit pas. Nous l'avions vu après coup sur 12 couches. Nous l'avons ensuite [confirmé sur 12 autres](docs/13_resultats_de_la_version_2.md), avec une [règle écrite avant de les télécharger](docs/12_regles_de_la_version_2.md).
+- **Un résultat net peut ne pas se répéter.** Notre premier test, toutes lignes mélangées, donnait +10,1 % dans 16 pièces sur 16. Sur les nouvelles couches, l'écart disparaît : ce test mélangeait plusieurs effets.
 - **Une alarme qui ignore le trajet du laser se déclenche pour rien.** Dans une couche sur deux, l'ordre des lignes change le bain plus que le surplomb.
 - **L'écart type seul est trompeur.** Il baisse quand le bain rétrécit, même si le bain n'est pas plus régulier.
 - **Un comptage automatique de pores peut être faux.** Les 52 candidats trouvés au cœur du métal sont des défauts du scanner.
@@ -59,7 +61,7 @@ flowchart LR
 - **Les pores de moins de 30 µm sont invisibles** en tomographie.
 - **L'intensité n'est pas une température**, et aucun lien de cause à effet avec un défaut n'est établi.
 
-Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité.
+Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité. Il décrit la version 1 : les résultats sur les couches 76 à 100 n'y sont pas encore.
 
 ## Relancer le projet (Windows)
 
@@ -72,7 +74,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pytest -q
 ```
 
-Pour analyser la fabrication, il faut d'abord [télécharger les données](data/README.md) (5,8 Go pour cette partie) :
+Pour analyser les couches 201 à 225, il faut d'abord [télécharger les données](data/README.md) (5,8 Go pour cette partie) :
 
 ```powershell
 .venv\Scripts\python src\telecharger.py partie_b --oui
@@ -83,7 +85,7 @@ L'analyse prend 20 à 28 minutes sur un PC portable et écrit ses tableaux et se
 
 ## La documentation
 
-[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · [Règles de la version 2](docs/12_regles_de_la_version_2.md) · [Rapport](docs/rapport.pdf)
+[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · Version 2 : [règles](docs/12_regles_de_la_version_2.md) et [résultats](docs/13_resultats_de_la_version_2.md) · [Rapport](docs/rapport.pdf)
 
 ## Données et mentions
 

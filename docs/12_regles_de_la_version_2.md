@@ -4,7 +4,7 @@
 
 La version 1 a trouvé cet effet [en cherchant à comprendre un résultat](08_surplomb_contre_massif.md). Une explication trouvée après coup peut être un hasard. Elle doit donc être testée sur des couches qui n'ont pas servi à la trouver.
 
-Ces règles ont été écrites le **31 décembre 2026, avant de télécharger les nouvelles couches**. Le [programme du test](../src/confirmer_surplomb.py) aussi. L'historique du dépôt permet de le vérifier.
+Ces règles ont été écrites le **31 décembre 2026, avant de télécharger les nouvelles couches**. Le [programme du test](../src/confirmer_surplomb.py) aussi. L'historique du dépôt permet de le vérifier. Les [résultats](13_resultats_de_la_version_2.md) sont dans un document séparé.
 
 ## Ce que nous savons déjà
 
