@@ -14,7 +14,8 @@ import ecrire_rapport as er  # noqa: E402
 def test_tous_les_reperes_sont_remplis():
     html = er.assembler({})
     assert "{{" not in html and "}}" not in html and "[@" not in html
-    assert "9,5\u00a0% plus grand" in html and "10,1\u00a0% plus grand" in html
+    assert "9,5\u00a0% plus grand" in html and "ajoute 13\u00a0points" in html
+    assert "+10,1\u00a0% sur le premier lot, −1,4\u00a0% sur le second" in html  # jamais l'un sans l'autre dans le résumé
 
 
 def test_le_pdf_correspond_au_texte_et_aux_figures():
