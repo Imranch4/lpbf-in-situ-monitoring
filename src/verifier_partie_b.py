@@ -4,8 +4,10 @@ Usage : python src/verifier_partie_b.py
 Écrit docs/resultats/07_commandes_b.json. Aucune image du bain n'est utilisée.
 """
 import json
+import re
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -16,12 +18,21 @@ from lpbf_monitoring.io import charger
 from lpbf_monitoring.signal import PAS_S, lignes_et_pieces
 from verifier_commandes import RACINE, RESULTATS
 
-DOSSIER = RACINE / "data" / "raw" / "partie_b"
-COMMANDES = DOSSIER / "XYPT_L201-225.zip"
+DONNEES = RACINE / "data" / "raw"
+DOSSIER = DONNEES / "partie_b"
+
+
+def archive_des_commandes(couche: int, dossier: Path = DONNEES) -> Path:
+    """Archive XYPT qui contient cette couche, d'après son nom : XYPT_L201-225.zip va de 201 à 225."""
+    for archive in sorted(dossier.glob("*/XYPT_L*.zip")):
+        debut, fin = map(int, re.findall(r"\d+", archive.stem))
+        if debut <= couche <= fin:
+            return archive
+    raise FileNotFoundError(f"aucune archive XYPT pour la couche {couche} dans {dossier}")
 
 
 def lire_xypt(couche: int) -> pd.DataFrame:
-    with zipfile.ZipFile(COMMANDES) as archive, archive.open(f"XYPT_L{couche:04d}.csv") as f:
+    with zipfile.ZipFile(archive_des_commandes(couche)) as archive, archive.open(f"XYPT_L{couche:04d}.csv") as f:
         return io.lire_xypt(f)
 
 

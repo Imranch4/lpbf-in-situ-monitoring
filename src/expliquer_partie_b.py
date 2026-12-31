@@ -44,11 +44,17 @@ def distances(table: pd.DataFrame) -> pd.DataFrame:
     return t.dropna(subset="bande").astype({"bande": int})
 
 
-def ecart_entre_bords(t: pd.DataFrame, indicateur: str, regles: dict) -> pd.DataFrame:
-    """Écart (%) du bord haut par rapport au bord bas, avec et sans surplomb, puis la différence des deux."""
-    moyennes = t.groupby(["moment", "bande", "piece", "partie", "bord"])[indicateur].mean().unstack()
+def ecarts_par_piece(t: pd.DataFrame, indicateur: str, par: list[str]) -> pd.DataFrame:
+    """Écart (%) du bord haut par rapport au bord bas, avec et sans surplomb, puis la différence des deux (net, en points)."""
+    moyennes = t.groupby([*par, "piece", "partie", "bord"])[indicateur].mean().unstack()
     ecarts = (100 * (moyennes["haut"] - moyennes["bas"]) / moyennes["bas"]).unstack()
     ecarts["net"] = ecarts["avec_surplomb"] - ecarts["sans_surplomb"]
+    return ecarts
+
+
+def ecart_entre_bords(t: pd.DataFrame, indicateur: str, regles: dict) -> pd.DataFrame:
+    """Médiane des 16 pièces et son intervalle, à chaque distance du bord."""
+    ecarts = ecarts_par_piece(t, indicateur, ["moment", "bande"])
     lignes = []
     for (moment, bande), e in ecarts.groupby(level=[0, 1]):
         tirage = tirer(len(e), regles["tirages_bootstrap"], np.random.default_rng(regles["graine"]))

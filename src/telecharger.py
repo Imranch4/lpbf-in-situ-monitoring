@@ -4,6 +4,7 @@ Usage : python src/telecharger.py partie_a            (affiche la taille, ne té
         python src/telecharger.py partie_a --oui      (télécharge environ 3,6 Go)
         python src/telecharger.py partie_b --oui      (télécharge environ 5,8 Go)
         python src/telecharger.py tomographie --oui   (télécharge environ 4,6 Go)
+        python src/telecharger.py confirmation --oui  (télécharge environ 3,7 Go)
 
 Le NIST publie l'empreinte SHA-256 de chaque fichier : une suite de caractères qui change
 si un seul octet est abîmé. Un fichier n'est gardé que si son empreinte est la bonne.
@@ -21,6 +22,8 @@ JEUX = {
     "partie_a": ("mds2-2507", {"RHF_Command.zip", "RHF_Encoder.zip", "RHF_Analysis_Results.zip"}),
     # Couches 201 à 225 : images, commandes, puis positions et puissance mesurées.
     "partie_b": ("mds2-2309", {"MPMcameraTIF_L201-225.zip", "XYPT_L201-225.zip", "DAQ_L201-L250.zip"}),
+    # Version 2 : les mêmes fichiers pour les couches 76 à 100.
+    "confirmation": ("mds2-2309", {"MPMcameraTIF_L076-100.zip", "XYPT_L076-100.zip", "DAQ_L076-L100.zip"}),
     # Un volume par pièce, et les histogrammes du NIST pour contrôler notre lecture.
     "tomographie": ("mds2-2514", {"OverhangX16_ImageHistograms.xlsx"}
                     | {f"TIFF_Stacks/OverhangX16_Part{i}_{j}_Cropped.tif" for i in range(1, 5) for j in range(1, 5)}),

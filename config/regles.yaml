@@ -55,3 +55,12 @@ tomographie:
   pieces_min: 12              # il faut au moins 12 pièces sur 16...
   pores_min_par_piece: 5      # ...avec au moins 5 pores chacune, sinon on s'arrête
   seuil_effet: 0.5            # corrélation de rang, entre -1 et 1
+
+# Fixées le 31 décembre 2026, avant de télécharger les couches 76 à 100.
+# Expliquées dans docs/12_regles_de_la_version_2.md.
+version_2:
+  couches: [76, 100]          # les tests portent sur les couches impaires, comme en partie B
+  distance_mm: [0.08, 0.48]   # distance au bord où l'effet a été vu sur les couches 201 à 225
+  seuil_points: 5             # écart jugé utile
+  couches_min: 8              # couches impaires utilisables, sur 12 ; en dessous, on ne conclut pas
+  images_min: 30              # par pièce, bord, partie de la pièce et moment de la ligne
