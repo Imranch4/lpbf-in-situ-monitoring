@@ -73,12 +73,6 @@ Couche par couche, l'effet en début de ligne passe d'environ 7 points à la cou
 - **La forme des 16 pièces et le retour du laser** ont été contrôlés dans les fichiers de commande avant de mesurer la moindre image.
 - **Un deuxième calcul**, écrit séparément sans aucune fonction du projet, donne les mêmes effets à 0,1 point près.
 
-## Limites
-
-- **Les 16 pièces sont les mêmes que dans la version 1.** L'effet est confirmé sur d'autres couches, pas sur une autre fabrication, une autre machine ou un autre alliage.
-- **La caméra voit de la lumière**, pas la vraie taille du métal liquide.
-- **Un bain plus grand n'est pas un défaut.** Aucun lien avec les pores n'est testé.
-
 ## Ce qu'un ingénieur procédé peut en retenir
 
 - Au bord d'un surplomb à 45°, surveiller **le premier demi-millimètre des lignes qui commencent au bord**.

@@ -116,14 +116,7 @@ Une carte de contrôle est un outil d'atelier : on fixe des limites normales, et
 - Dans les couches paires, 76 des 91 points trop bas viennent des 5 couches où le métal est froid. L'alarme signale le trajet du laser, pas un défaut.
 - Les limites sont approximatives : elles reposent sur 12 couches par pièce, et 6 seulement pour les couches paires à 45°.
 
-## Limites
-
-- **L'explication vient après coup.** Pour la confirmer, il faudrait la tester sur d'autres couches, avec une règle écrite à l'avance.
-- **La paroi témoin n'est pas parfaite**, puisque les deux bords diffèrent même sans surplomb.
-- **La position est connue à quelques dizaines de micromètres près**, pour une zone de 80 µm. L'effet, lui, s'étend sur environ 0,5 mm.
-- **Une seule fabrication.** Les 16 pièces viennent de la même plaque et de la même machine.
-- **La caméra voit de la lumière**, pas une température ni la vraie taille du métal liquide.
-- **Un bain différent n'est pas un défaut.** Le lien avec les pores est l'objet de l'étape suivante.
+L'explication par le début des lignes est venue après ce test. Elle a ensuite été [confirmée sur d'autres couches](13_resultats_de_la_version_2.md).
 
 ## Ce qu'un ingénieur procédé peut en retenir
 

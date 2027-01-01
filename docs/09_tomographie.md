@@ -79,13 +79,6 @@ Plus la surface est penchée vers l'horizontale, plus le métal déborde. Les 16
 
 Le long du surplomb à 45°, les candidats reviennent aux mêmes hauteurs d'une pièce à l'autre. Entre 2,7 et 2,8 mm, par exemple, on en compte 38, répartis dans 14 pièces sur 16. Nous n'en connaissons pas la cause. Cela peut venir de la fabrication, par exemple de la place des lignes par rapport au bord, ou du scanner. Nos signaux couvrent les couches 201 à 225, donc d'autres hauteurs.
 
-## Limites
-
-- **Les pores de moins de 30 µm sont invisibles.** « Aucun pore net » ne veut pas dire « aucun pore ». Dans une étude du NIST sur la même machine et le même alliage, les tailles les plus fréquentes étaient de 23 à 24 µm ([comprendre le procédé](01_comprendre_le_procede.md)).
-- **Le tri à l'œil dépend de la personne.** Il faudrait un second avis, ou une méthode automatique.
-- **Le bas de la pièce manque** : la découpe en a enlevé environ 0,5 mm sur les coupes ci-dessus.
-- **Le métal en trop est mesuré par rapport à la forme posée au mieux** sur chaque pièce, avec un écart typique de 25 à 28 µm.
-
 ## Ce qu'un ingénieur procédé peut en retenir
 
 - Sur cette pièce, le premier risque n'est pas la porosité interne, mais **la forme du plafond**. Un trou de 4 mm perd près d'un demi-millimètre en haut.

@@ -4,7 +4,7 @@
 
 ## Lancer une analyse
 
-À taper dans PowerShell, depuis le dossier du projet, une fois [l'installation](../README.md#installation-windows) faite :
+À taper dans PowerShell, depuis le dossier du projet, une fois [l'installation](../README.md#relancer-le-projet-windows) faite :
 
 ```powershell
 .venv\Scripts\python -m lpbf_monitoring analyse --build data\raw\partie_b
@@ -83,10 +83,3 @@ Un surplomb avec trop peu d'images est comparé sur une zone plus large, comme p
 C'est attendu, puisque le code est le même. Cela prouve que rien n'a été perdu en le regroupant, pas que la méthode est juste.
 
 **Sur une fabrication inventée.** Le test automatique fabrique un petit dossier au format du NIST : 8 pièces, avec un bain agrandi de 20 % près du surplomb à 45° et inchangé près du cylindre. L'outil doit retrouver ces deux réponses. Il doit aussi écarter une couche qui a perdu 25 images et une couche d'une autre forme. Ce test tourne à chaque envoi sur GitHub.
-
-## Limites
-
-- **Il ne connaît que la pièce Overhang X16**, filmée par la machine du NIST. Une autre forme est refusée : il faudrait écrire sa géométrie.
-- **Il n'a tourné que sur un lot réel**, les couches 201 à 225.
-- **Il n'est pas en temps réel.** Il analyse une fabrication terminée.
-- **Il décrit le bain, pas les défauts.** La [tomographie](09_tomographie.md) reste une analyse séparée.

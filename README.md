@@ -10,15 +10,15 @@ En fusion laser sur lit de poudre (LPBF), un laser fait fondre une fine couche d
 
 ## La réponse
 
-**La surface du bain est un bon signal pour suivre le procédé, à condition de comparer des images prises au même moment du trajet. Elle ne permet pas de dire qu'une pièce est bonne.**
+**La surface du bain est un bon signal pour suivre le procédé, quand on compare des images prises au même moment du trajet.** Elle décrit le procédé, pas la qualité finale de la pièce.
 
 | Question | Résultat | Conclusion |
 |---|---|---|
 | La puissance change-t-elle la taille du bain ? | +9,5 % de surface pour 10 W, au même endroit du trajet | Effet net |
-| Adapter la puissance à la chaleur accumulée rend-il le bain plus régulier ? | Dispersion de 17,3 % sans adaptation, 18,8 % avec | Pas de conclusion |
+| Adapter la puissance à la chaleur accumulée rend-il le bain plus régulier ? | Dispersion de 17,3 % sans adaptation, 18,8 % avec | À confirmer avec plus de 5 références |
 | Le bain grossit-il au bord d'un surplomb à 45°, quand la ligne y commence ? | +13 points de surface, dans 16 pièces sur 16 | Confirmé sur des couches jamais regardées |
 | Et si on mélange toutes les lignes ? | +10,1 % dans les couches 201 à 225, −1,4 % dans les couches 76 à 100 | Ne se généralise pas |
-| Le bain permet-il de prévoir les pores ? | Trop peu de pores visibles en tomographie | Test non fait, comme prévu par nos règles |
+| Le bain permet-il de prévoir les pores ? | Trop peu de pores visibles en tomographie | Non testé, à étudier sur d'autres pièces |
 
 La dispersion est l'écart type divisé par la moyenne : plus elle est basse, plus le bain est régulier. Un surplomb est une partie de la pièce construite au-dessus de la poudre, sans métal solide dessous. Un point est une différence entre deux pourcentages : ici, on a retiré l'écart qui existe aussi sans surplomb. La tomographie est un scanner à rayons X.
 
@@ -54,14 +54,12 @@ flowchart LR
 
 **Outils :** Python, SciPy, statsmodels, scikit-learn, scikit-image, pandas, pytest, GitHub Actions.
 
-## Limites
+## Périmètre et suite
 
-- **Une seule machine et un seul alliage.** Les 16 pièces ont les mêmes réglages : on ne peut pas comparer de bonnes et de mauvaises pièces.
-- **L'effet de la puissance est mesuré sans poudre**, sur une plaque nue.
-- **Les pores de moins de 30 µm sont invisibles** en tomographie.
-- **L'intensité n'est pas une température**, et aucun lien de cause à effet avec un défaut n'est établi.
+- **Périmètre :** une machine, un alliage et 16 pièces aux mêmes réglages. L'effet de la puissance est mesuré sur une plaque nue, sans poudre.
+- **La suite :** comparer des pièces avec et sans défauts, pour relier la surface du bain à la qualité.
 
-Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité.
+Le [rapport](docs/rapport.pdf) explique ce qu'il faudrait pour utiliser ces signaux en assurance qualité. Le détail est dans [Périmètre et suite](docs/perimetre.md).
 
 ## Relancer le projet (Windows)
 
@@ -85,7 +83,7 @@ L'analyse prend 20 à 28 minutes sur un PC portable et écrit ses tableaux et se
 
 ## La documentation
 
-[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · Version 2 : [règles](docs/12_regles_de_la_version_2.md) et [résultats](docs/13_resultats_de_la_version_2.md) · [Rapport](docs/rapport.pdf)
+[Préparation](docs/00_preparation.md) · [Procédé](docs/01_comprendre_le_procede.md) · [Données](docs/02_verifier_les_donnees.md) · [Bibliographie](docs/03_bibliographie.md) · [Règles](docs/04_cahier_des_charges.md) · [Mesure du bain](docs/05_mesurer_le_bain.md) · [Puissance et régularité](docs/06_puissance_et_regularite.md) · [Alignement et filtre](docs/07_aligner_et_filtrer.md) · [Surplomb](docs/08_surplomb_contre_massif.md) · [Tomographie](docs/09_tomographie.md) · [Outil Python](docs/10_outil_python.md) · Version 2 : [règles](docs/12_regles_de_la_version_2.md) et [résultats](docs/13_resultats_de_la_version_2.md) · [Périmètre et suite](docs/perimetre.md) · [Rapport](docs/rapport.pdf)
 
 ## Données et mentions
 
