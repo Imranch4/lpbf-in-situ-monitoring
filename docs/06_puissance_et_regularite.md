@@ -82,13 +82,6 @@ L'article de Yeung et Lane ([bibliographie](03_bibliographie.md), n° 5) annonce
 
 Le plot 37 est donc bien plus régulier pendant le remplissage. Mais il a été choisi parmi 50 essais : le meilleur de 50 essais est toujours flatteur. Il faudrait le refaire plusieurs fois, à différents endroits de la plaque, pour le confirmer.
 
-## Limites
-
-- **5 références, dans une seule colonne.** Une différence peut venir de leur position.
-- **Une surface vue par la caméra.** Plus de puissance rend aussi le bain plus lumineux, donc plus de pixels dépassent le seuil. La vraie taille du métal liquide n'est pas mesurée.
-- **Puissance du moment et puissance d'avant.** Un plot qui reçoit moins de puissance à un endroit en a souvent reçu moins juste avant. L'effet de 9,5 % contient les deux.
-- **Une plaque nue, sans poudre.** Rien ne dit que le résultat serait le même pendant une vraie fabrication.
-
 ## Ce qu'un ingénieur procédé peut en retenir
 
 - Suivre **la dispersion** du bain, pas seulement son écart type.
